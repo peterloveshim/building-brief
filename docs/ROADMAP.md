@@ -13,15 +13,15 @@ BuildingBrief는 서울/수도권 꼬마빌딩(50~100억 이하) 거래를 다�
 
 ## 전체 로드맵 요약
 
-| Phase   | 목표                                        | 예상 기간 | 상태    |
-| ------- | ------------------------------------------- | --------- | ------- |
-| Phase 1 | 프로젝트 기반 + 인증 + DB 설계              | 4주       | ⬜ 예정 |
-| Phase 2 | 공공데이터 파이프라인 + 매물 입력 자동 채움 | 4주       | ⬜ 예정 |
-| Phase 3 | 수익률 계산 엔진 (핵심)                     | 4주       | ⬜ 예정 |
-| Phase 4 | 위저드 입력 UI + 결과 대시보드              | 5주       | ⬜ 예정 |
-| Phase 5 | 시나리오 비교 + PDF 출력                    | 4주       | ⬜ 예정 |
-| Phase 6 | 통합 테스트 + 무료 베타 출시 + 개선         | 4주       | ⬜ 예정 |
-| Phase 7 | 구독 결제 연동 + 유료 전환 (베타 이후)      | 4주       | ⬜ 예정 |
+| Phase   | 목표                                        | 예상 기간 | 상태      |
+| ------- | ------------------------------------------- | --------- | --------- |
+| Phase 1 | 프로젝트 기반 + 인증 + DB 설계              | 4주       | 🟡 진행중 |
+| Phase 2 | 공공데이터 파이프라인 + 매물 입력 자동 채움 | 4주       | ⬜ 예정   |
+| Phase 3 | 수익률 계산 엔진 (핵심)                     | 4주       | ⬜ 예정   |
+| Phase 4 | 위저드 입력 UI + 결과 대시보드              | 5주       | ⬜ 예정   |
+| Phase 5 | 시나리오 비교 + PDF 출력                    | 4주       | ⬜ 예정   |
+| Phase 6 | 통합 테스트 + 무료 베타 출시 + 개선         | 4주       | ⬜ 예정   |
+| Phase 7 | 구독 결제 연동 + 유료 전환 (베타 이후)      | 4주       | ⬜ 예정   |
 
 **총 예상 기간**: Phase 1~6 약 25주 (무료 베타), Phase 7 약 4주 (유료 전환)
 
@@ -52,33 +52,33 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### 환경 구성
 
-- [ ] Feature-based Architecture 디렉토리 구조 생성 (`src/features/auth/`, `src/features/property/`, `src/features/analysis/`, `src/features/subscription/`, `src/shared/`, `src/lib/`) `(M)`
-- [ ] shadcn/ui 초기화 및 기본 컴포넌트 설치 (Button, Input, Card, Dialog, Form, Table, Tabs, Badge, Tooltip, Slider) `(M)`
-- [ ] 공통 레이아웃 구성 — 인증 여부에 따른 라우트 그룹 (`src/app/(public)/`, `src/app/(auth)/`, `src/app/(dashboard)/`) `(M)`
-- [ ] 환경변수 설정 (`.env.local`) — Supabase URL/Anon Key/Service Role Key, Naver Maps Client ID, 공공데이터 API 키 `(S)`
-- [ ] ESLint + TypeScript strict 설정 확인, Vitest + Playwright 테스트 환경 구성 `(M)`
-- [ ] GitHub Actions CI 파이프라인 구성 (typecheck + lint + test) `(M)`
+- [ ] Feature-based Architecture 디렉토리 구조 생성 (`src/features/auth/`, `src/features/property/`, `src/features/analysis/`, `src/features/subscription/`, `src/shared/`, `src/lib/`) `(M)` — ⚠️ `src/components/` 구조로 대체 구현됨
+- [x] shadcn/ui 초기화 및 기본 컴포넌트 설치 (Button, Input, Card, Dialog, Form, Table, Tabs, Badge, Tooltip, Slider) `(M)`
+- [ ] 공통 레이아웃 구성 — 인증 여부에 따른 라우트 그룹 (`src/app/(public)/`, `src/app/(auth)/`, `src/app/(dashboard)/`) `(M)` — ⚠️ `(public)` 없음, login/signup이 `(auth)`에 위치
+- [x] 환경변수 설정 (`.env.local`) — Supabase URL/Anon Key/Service Role Key, Naver Maps Client ID, 공공데이터 API 키 `(S)`
+- [x] ESLint + TypeScript strict 설정 확인, Vitest + Playwright 테스트 환경 구성 `(M)`
+- [x] GitHub Actions CI 파이프라인 구성 (typecheck + lint + test) `(M)`
 
 ### 1.2 Supabase DB 스키마 설계 — `F008`, `F010`
 
 #### 타입 & 스키마
 
-- [ ] `src/features/auth/types.ts` — `User` 관련 타입 정의 (subscription_tier enum: `free` | `pro` | `team`) `(S)`
-- [ ] `src/features/property/types.ts` — `Property`, `LeaseUnit`, `FinancingCondition`, `SaleAssumption` 타입 정의 `(M)`
-- [ ] `src/features/analysis/types.ts` — `AnalysisResult` 타입 정의 (annual_cash_flows, tax_details JSON 구조 포함) `(M)`
+- [x] `src/features/auth/types.ts` — `User` 관련 타입 정의 (subscription_tier enum: `free` | `pro` | `team`) `(S)` — ⚠️ 실제 경로: `src/types/index.ts`
+- [x] `src/features/property/types.ts` — `Property`, `LeaseUnit`, `FinancingCondition`, `SaleAssumption` 타입 정의 `(M)` — ⚠️ 실제 경로: `src/types/index.ts`
+- [x] `src/features/analysis/types.ts` — `AnalysisResult` 타입 정의 (annual_cash_flows, tax_details JSON 구조 포함) `(M)` — ⚠️ 실제 경로: `src/types/index.ts`
 - [ ] ~~`src/features/subscription/types.ts`~~ — 베타 이후(Phase 7)에서 구현
 
 #### DB & Supabase
 
-- [ ] Supabase 마이그레이션: `users` 테이블 생성 (Supabase Auth 연동, subscription_tier, monthly_analysis_count) `(M)`
-- [ ] Supabase 마이그레이션: `properties` 테이블 생성 (PRD 데이터 모델 기준 모든 필드, user_id FK) `(M)`
-- [ ] Supabase 마이그레이션: `lease_units` 테이블 생성 (property_id FK, 동적 행 지원) `(S)`
-- [ ] Supabase 마이그레이션: `financing_conditions` 테이블 생성 (property_id FK, repayment_method enum) `(S)`
-- [ ] Supabase 마이그레이션: `sale_assumptions` 테이블 생성 (property_id FK, sale_price_method enum) `(S)`
-- [ ] Supabase 마이그레이션: `analysis_results` 테이블 생성 (property_id FK, jsonb 필드) `(S)`
+- [x] Supabase 마이그레이션: `users` 테이블 생성 (Supabase Auth 연동, subscription_tier, monthly_analysis_count) `(M)` — `00001_create_profiles.sql`
+- [x] Supabase 마이그레이션: `properties` 테이블 생성 (PRD 데이터 모델 기준 모든 필드, user_id FK) `(M)` — `00002_create_properties.sql`
+- [x] Supabase 마이그레이션: `lease_units` 테이블 생성 (property_id FK, 동적 행 지원) `(S)` — `00003_create_lease_units.sql`
+- [x] Supabase 마이그레이션: `financing_conditions` 테이블 생성 (property_id FK, repayment_method enum) `(S)` — `00004_create_financing_conditions.sql`
+- [x] Supabase 마이그레이션: `sale_assumptions` 테이블 생성 (property_id FK, sale_price_method enum) `(S)` — `00005_create_sale_assumptions.sql`
+- [x] Supabase 마이그레이션: `analysis_results` 테이블 생성 (property_id FK, jsonb 필드) `(S)` — `00006_create_analysis_results.sql`
 - [ ] ~~Supabase 마이그레이션: `subscriptions` 테이블~~ — 베타 이후(Phase 7)에서 생성
-- [ ] 모든 테이블 RLS 정책 설정 — 사용자는 자신의 데이터만 CRUD 가능 `(L)`
-- [ ] `supabase gen types typescript` 실행하여 `src/types/supabase.ts` 생성 `(S)`
+- [x] 모든 테이블 RLS 정책 설정 — 사용자는 자신의 데이터만 CRUD 가능 `(L)`
+- [x] `supabase gen types typescript` 실행하여 `src/types/supabase.ts` 생성 `(S)`
 
 #### DB 테스트 (Playwright MCP)
 
@@ -90,12 +90,12 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### API / Server Action
 
-- [ ] `src/lib/supabase/client.ts` — 브라우저용 Supabase 클라이언트 생성 `(S)`
-- [ ] `src/lib/supabase/server.ts` — 서버용 Supabase 클라이언트 생성 (쿠키 기반 세션) `(S)`
-- [ ] `src/lib/supabase/middleware.ts` — 세션 갱신 미들웨어 (`updateSession` 패턴) `(M)`
-- [ ] `src/middleware.ts` — 인증 미들웨어 (비인증 시 `/login` 리디렉션, 인증 시 `/properties` 리디렉션) `(M)`
-- [ ] `src/features/auth/actions.ts` — Server Actions: `signUpWithEmail`, `signInWithEmail`, `signInWithGoogle`, `signOut` `(M)`
-- [ ] Supabase Auth Google OAuth Provider 설정 (Supabase Dashboard) `(S)`
+- [x] `src/lib/supabase/client.ts` — 브라우저용 Supabase 클라이언트 생성 `(S)`
+- [x] `src/lib/supabase/server.ts` — 서버용 Supabase 클라이언트 생성 (쿠키 기반 세션) `(S)`
+- [x] `src/lib/supabase/middleware.ts` — 세션 갱신 미들웨어 (`updateSession` 패턴) `(M)`
+- [x] `src/middleware.ts` — 인증 미들웨어 (비인증 시 `/login` 리디렉션, 인증 시 `/properties` 리디렉션) `(M)`
+- [x] `src/features/auth/actions.ts` — Server Actions: `signUpWithEmail`, `signInWithEmail`, `signInWithGoogle`, `signOut` `(M)` — ⚠️ 실제 경로: `src/components/auth/actions.ts`
+- [ ] Supabase Auth Google OAuth Provider 설정 (Supabase Dashboard) `(S)` — 대시보드 설정 확인 필요
 
 #### 인증 API 테스트 (Playwright MCP)
 
@@ -107,12 +107,12 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### UI 컴포넌트
 
-- [ ] `src/features/auth/components/SignUpForm.tsx` — 회원가입 폼 (이메일/비밀번호 + Zod 검증 + Google OAuth 버튼) `(M)`
-- [ ] `src/features/auth/components/LoginForm.tsx` — 로그인 폼 (이메일/비밀번호 + Google OAuth 버튼) `(M)`
-- [ ] `src/app/(public)/login/page.tsx` — 로그인 페이지 `(S)`
-- [ ] `src/app/(public)/signup/page.tsx` — 회원가입 페이지 `(S)`
-- [ ] `src/app/(public)/auth/callback/route.ts` — OAuth 콜백 처리 `(S)`
-- [ ] `src/shared/components/Header.tsx` — 공통 헤더 (로고, 네비게이션, 사용자 메뉴/로그아웃) `(M)`
+- [x] `src/features/auth/components/SignUpForm.tsx` — 회원가입 폼 (이메일/비밀번호 + Zod 검증 + Google OAuth 버튼) `(M)` — ⚠️ 실제 경로: `src/components/auth/SignUpForm.tsx`
+- [x] `src/features/auth/components/LoginForm.tsx` — 로그인 폼 (이메일/비밀번호 + Google OAuth 버튼) `(M)` — ⚠️ 실제 경로: `src/components/auth/LoginForm.tsx`
+- [x] `src/app/(public)/login/page.tsx` — 로그인 페이지 `(S)` — ⚠️ 실제 경로: `src/app/(auth)/login/page.tsx`
+- [x] `src/app/(public)/signup/page.tsx` — 회원가입 페이지 `(S)` — ⚠️ 실제 경로: `src/app/(auth)/signup/page.tsx`
+- [x] `src/app/(public)/auth/callback/route.ts` — OAuth 콜백 처리 `(S)` — ⚠️ 실제 경로: `src/app/(auth)/auth/callback/route.ts`
+- [x] `src/shared/components/Header.tsx` — 공통 헤더 (로고, 네비게이션, 사용자 메뉴/로그아웃) `(M)` — ⚠️ 실제 경로: `src/components/shared/Header.tsx`
 
 #### UI 테스트 (Playwright MCP)
 
@@ -124,11 +124,11 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### UI 컴포넌트
 
-- [ ] `src/app/(public)/page.tsx` — 랜딩 페이지 (서비스 소개, 핵심 가치 제안, "무료 베타 참여하기" CTA 버튼) `(L)`
+- [x] `src/app/(public)/page.tsx` — 랜딩 페이지 (서비스 소개, 핵심 가치 제안, "무료 베타 참여하기" CTA 버튼) `(L)` — ⚠️ 실제 경로: `src/app/page.tsx`
 
 ### Phase 1 마일스톤
 
-- [ ] 마일스톤 1: 모든 DB 테이블 생성 + RLS 정책 적용 완료 — SQL 쿼리로 정책 검증
+- [x] 마일스톤 1: 모든 DB 테이블 생성 + RLS 정책 적용 완료 — SQL 쿼리로 정책 검증
 - [ ] 마일스톤 2: 이메일 회원가입/로그인 + Google OAuth 동작 확인 — Playwright MCP로 전체 인증 플로우 E2E 검증
 - [ ] 마일스톤 3: 인증된 사용자가 빈 매물 목록 페이지를 볼 수 있음 — Playwright MCP로 검증
 
@@ -144,19 +144,19 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### 타입 & 스키마
 
-- [ ] `src/features/reference-data/types.ts` — 공공데이터 API 응답 타입 정의 (건축물대장, 토지대장, 공시지가, 실거래가, 임대차, 용도지역, 시가표준액, 지오코딩) `(L)`
+- [x] `src/features/reference-data/types.ts` — 공공데이터 API 응답 타입 정의 (건축물대장, 토지대장, 공시지가, 실거래가, 임대차, 용도지역, 시가표준액, 지오코딩) `(L)` — ⚠️ 실제 경로: `src/types/index.ts`
 
 #### API / Server Action
 
-- [ ] `src/lib/public-api/client.ts` — 공공데이터 API 공통 클라이언트 (인증, 에러 핸들링, 재시도, Rate Limiting) `(M)`
-- [ ] `src/lib/public-api/building-register.ts` — 건축물대장 API (층수, 면적, 용도, 준공연도) `(M)`
-- [ ] `src/lib/public-api/land-register.ts` — 토지대장 API (토지 면적, 지목) `(M)`
-- [ ] `src/lib/public-api/land-price.ts` — 개별공시지가 API `(S)`
-- [ ] `src/lib/public-api/building-standard-price.ts` — 건물 시가표준액 API `(S)`
-- [ ] `src/lib/public-api/zoning.ts` — 용도지역/지구 API (용적률/건폐율 상한) `(S)`
-- [ ] `src/lib/public-api/real-transaction.ts` — 실거래가 API (아파트/빌라/오피스텔/상업용 매매) `(M)`
-- [ ] `src/lib/public-api/lease-transaction.ts` — 상가건물 임대차 실거래가 API `(M)`
-- [ ] `src/lib/public-api/geocoding.ts` — 주소->좌표 지오코딩 API `(S)`
+- [x] `src/lib/public-api/client.ts` — 공공데이터 API 공통 클라이언트 (인증, 에러 핸들링, 재시도, Rate Limiting) `(M)`
+- [x] `src/lib/public-api/building-register.ts` — 건축물대장 API (층수, 면적, 용도, 준공연도) `(M)`
+- [x] `src/lib/public-api/land-register.ts` — 토지대장 API (토지 면적, 지목) `(M)`
+- [x] `src/lib/public-api/land-price.ts` — 개별공시지가 API `(S)`
+- [x] `src/lib/public-api/building-standard-price.ts` — 건물 시가표준액 API `(S)`
+- [x] `src/lib/public-api/zoning.ts` — 용도지역/지구 API (용적률/건폐율 상한) `(S)`
+- [x] `src/lib/public-api/real-transaction.ts` — 실거래가 API (아파트/빌라/오피스텔/상업용 매매) `(M)`
+- [x] `src/lib/public-api/lease-transaction.ts` — 상가건물 임대차 실거래가 API `(M)`
+- [x] `src/lib/public-api/geocoding.ts` — 주소->좌표 지오코딩 API `(S)`
 - [ ] `src/features/reference-data/actions.ts` — Server Action: `fetchBuildingInfo(address)` 통합 조회 (건축물대장 + 토지대장 + 공시지가 + 용도지역 한번에) `(L)`
 - [ ] `src/features/reference-data/actions.ts` — Server Action: `fetchNearbyTransactions(address, radius)` 주변 실거래가 조회 `(M)`
 - [ ] `src/features/reference-data/actions.ts` — Server Action: `fetchNearbyLeaseRates(address)` 주변 임대료 조회 `(M)`
@@ -171,15 +171,15 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### 비즈니스 로직 단위 테스트 (Vitest)
 
-- [ ] 공공데이터 API 응답 파싱 함수 테스트 (XML -> JSON 변환, 필드 매핑) `(S)`
-- [ ] 지오코딩 좌표 변환 유틸 테스트 `(S)`
+- [x] 공공데이터 API 응답 파싱 함수 테스트 (XML -> JSON 변환, 필드 매핑) `(S)` — `src/test/public-api.test.ts` (18개 테스트 통과)
+- [x] 지오코딩 좌표 변환 유틸 테스트 `(S)` — buildCacheKey, isMockMode, Mock 함수 반환값 포함
 
 ### 2.2 캐싱 레이어
 
 #### DB & Supabase
 
-- [ ] Supabase 마이그레이션: `public_data_cache` 테이블 생성 (api_name, request_key, response_data jsonb, cached_at, expires_at) `(M)`
-- [ ] `src/lib/public-api/cache.ts` — 공공데이터 응답 캐싱 유틸 (Supabase 테이블 기반, TTL 24시간) `(M)`
+- [x] Supabase 마이그레이션: `public_data_cache` 테이블 생성 (api_name, request_key, response_data jsonb, cached_at, expires_at) `(M)` — `00007_create_public_data_cache.sql`
+- [x] `src/lib/public-api/cache.ts` — 공공데이터 응답 캐싱 유틸 (Supabase 테이블 기반, TTL 24시간) `(M)`
 
 ### 2.3 주소 검색 + 건물 자동 채움 — `F001`
 
