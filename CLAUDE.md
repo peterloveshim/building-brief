@@ -15,6 +15,7 @@ npm run lint      # ESLint 실행
 ```
 
 타입 검사는 별도 스크립트가 없으므로 직접 실행:
+
 ```bash
 npx tsc --noEmit  # TypeScript 타입 검사
 ```

@@ -74,15 +74,15 @@ src/
 
 ### 테이블 목록 (모두 RLS 필수)
 
-| 테이블 | RLS 조건 | 비고 |
-|--------|----------|------|
-| `profiles` | `id = auth.uid()` | Supabase Auth users 기반, trigger로 자동 생성 |
-| `properties` | `user_id = auth.uid()` | 매물 정보 |
-| `lease_units` | `property_id in (select id from properties where user_id = auth.uid())` | 임대 호실 |
-| `financing_conditions` | 위와 동일 패턴 | 금융 조건 |
-| `sale_assumptions` | 위와 동일 패턴 | 매각 가정 |
-| `analysis_results` | 위와 동일 패턴 | 계산 결과 캐시 |
-| `subscriptions` | `user_id = auth.uid()` | 구독 정보 |
+| 테이블                 | RLS 조건                                                                | 비고                                          |
+| ---------------------- | ----------------------------------------------------------------------- | --------------------------------------------- |
+| `profiles`             | `id = auth.uid()`                                                       | Supabase Auth users 기반, trigger로 자동 생성 |
+| `properties`           | `user_id = auth.uid()`                                                  | 매물 정보                                     |
+| `lease_units`          | `property_id in (select id from properties where user_id = auth.uid())` | 임대 호실                                     |
+| `financing_conditions` | 위와 동일 패턴                                                          | 금융 조건                                     |
+| `sale_assumptions`     | 위와 동일 패턴                                                          | 매각 가정                                     |
+| `analysis_results`     | 위와 동일 패턴                                                          | 계산 결과 캐시                                |
+| `subscriptions`        | `user_id = auth.uid()`                                                  | 구독 정보                                     |
 
 ### 파일 동시 수정 규칙
 
@@ -100,10 +100,10 @@ src/
 
 ### 시나리오 비교 변수 범위
 
-| 변수 | 범위 |
-|------|------|
-| 금리 | 기준 대비 -2%p ~ +3%p |
-| 공실률 | 0% ~ 20% |
+| 변수   | 범위                  |
+| ------ | --------------------- |
+| 금리   | 기준 대비 -2%p ~ +3%p |
+| 공실률 | 0% ~ 20%              |
 | 임대료 | 기준 대비 -20% ~ +20% |
 
 ---
@@ -123,15 +123,18 @@ src/
 ## 외부 API 규칙
 
 ### Naver Maps API
+
 - **클라이언트 컴포넌트에서만 사용** (`'use client'` 필수)
 - 파일 위치: `src/components/maps/`
 - 건물 위치 마커, 주변 실거래 마커 모두 이 컴포넌트에서 처리
 
 ### 도로명주소 API / 공공데이터 API (건축물대장, 토지대장, 공시지가)
+
 - **반드시 서버 API Route에서 호출** — 클라이언트에서 직접 호출 금지 (API 키 노출 방지)
 - `src/app/api/address/route.ts`, `src/app/api/building-data/route.ts` 에서 프록시 처리
 
 ### 토스페이먼츠 결제
+
 - 결제 확인(`/api/payments/confirm`) 및 웹훅(`/api/payments/webhook`)은 서버 전용
 - 빌링키 저장: `subscriptions.toss_billing_key` — 클라이언트에 절대 노출 금지
 
@@ -155,11 +158,15 @@ src/
 
 ```ts
 // ✅ 서버 컴포넌트/Server Action/API Route
-const { data: { user } } = await supabase.auth.getUser()
-if (!user) redirect('/login')
+const {
+  data: { user },
+} = await supabase.auth.getUser();
+if (!user) redirect("/login");
 
 // ❌ 금지
-const { data: { session } } = await supabase.auth.getSession()
+const {
+  data: { session },
+} = await supabase.auth.getSession();
 ```
 
 ---
@@ -175,13 +182,13 @@ const { data: { session } } = await supabase.auth.getSession()
 
 ## 파일 동시 수정 규칙 요약
 
-| 변경 사항 | 함께 수정해야 할 파일 |
-|-----------|----------------------|
-| Supabase 테이블/컬럼 변경 | `src/types/supabase.ts` (gen types 재실행) |
-| 계산 함수 수정 | `src/lib/calculations/index.ts` + 시나리오 비교 페이지 |
-| 위저드 스텝 추가/제거 | `wizardStore.ts` + 해당 step 라우트 + step indicator 컴포넌트 |
-| 구독 티어 정책 변경 | PDF API Route + 프론트 제한 UI + middleware |
-| 새 외부 API 추가 | 서버 API Route 프록시 + `.env.local` + `.env.example` |
+| 변경 사항                 | 함께 수정해야 할 파일                                         |
+| ------------------------- | ------------------------------------------------------------- |
+| Supabase 테이블/컬럼 변경 | `src/types/supabase.ts` (gen types 재실행)                    |
+| 계산 함수 수정            | `src/lib/calculations/index.ts` + 시나리오 비교 페이지        |
+| 위저드 스텝 추가/제거     | `wizardStore.ts` + 해당 step 라우트 + step indicator 컴포넌트 |
+| 구독 티어 정책 변경       | PDF API Route + 프론트 제한 UI + middleware                   |
+| 새 외부 API 추가          | 서버 API Route 프록시 + `.env.local` + `.env.example`         |
 
 ---
 
