@@ -1,0 +1,24 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#0f1e33"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+
+  <!-- Simplified buildings - no windows, stronger silhouettes -->
+  <g transform="translate(256, 170)">
+    <rect x="57" y="85" width="182" height="400" fill="#ffffff" rx="11"/>
+    <rect x="256" y="185" width="148" height="300" fill="#ffffff" opacity="0.85" rx="11"/>
+  </g>
+
+  <!-- Document lines - thicker for visibility at small sizes -->
+  <g transform="translate(256, 720)">
+    <rect x="0" y="0" width="512" height="34" rx="17" fill="#fbbf24"/>
+    <rect x="0" y="60" width="398" height="20" rx="10" fill="#ffffff" opacity="0.6"/>
+    <rect x="0" y="105" width="313" height="20" rx="10" fill="#ffffff" opacity="0.6"/>
+  </g>
+</svg>
