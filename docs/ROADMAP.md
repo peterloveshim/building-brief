@@ -157,9 +157,9 @@ PRD에서 불명확한 부분에 대한 가정:
 - [x] `src/lib/public-api/real-transaction.ts` — 실거래가 API (아파트/빌라/오피스텔/상업용 매매) `(M)`
 - [x] `src/lib/public-api/lease-transaction.ts` — 상가건물 임대차 실거래가 API `(M)`
 - [x] `src/lib/public-api/geocoding.ts` — 주소->좌표 지오코딩 API `(S)`
-- [ ] `src/features/reference-data/actions.ts` — Server Action: `fetchBuildingInfo(address)` 통합 조회 (건축물대장 + 토지대장 + 공시지가 + 용도지역 한번에) `(L)`
-- [ ] `src/features/reference-data/actions.ts` — Server Action: `fetchNearbyTransactions(address, radius)` 주변 실거래가 조회 `(M)`
-- [ ] `src/features/reference-data/actions.ts` — Server Action: `fetchNearbyLeaseRates(address)` 주변 임대료 조회 `(M)`
+- [x] `src/features/reference-data/actions.ts` — Server Action: `fetchBuildingInfo(address)` 통합 조회 (건축물대장 + 토지대장 + 공시지가 + 용도지역 한번에) `(L)` — ⚠️ 실제 경로: `src/components/reference-data/actions.ts`
+- [x] `src/features/reference-data/actions.ts` — Server Action: `fetchNearbyTransactions(address, radius)` 주변 실거래가 조회 `(M)` — ⚠️ 실제 경로: `src/components/reference-data/actions.ts`
+- [x] `src/features/reference-data/actions.ts` — Server Action: `fetchNearbyLeaseRates(address)` 주변 임대료 조회 `(M)` — ⚠️ 실제 경로: `src/components/reference-data/actions.ts`
 
 #### 공공데이터 API 테스트 (Playwright MCP)
 
@@ -185,7 +185,8 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### API / Server Action
 
-- [ ] `src/app/api/property/autofill/route.ts` — 주소 기반 건물 정보 자동 채움 API (건축물대장 + 토지대장 + 공시지가 + 용도지역 통합 조회) `(L)`
+- [x] `src/app/api/property/autofill/route.ts` — 주소 기반 건물 정보 자동 채움 API (건축물대장 + 토지대장 + 공시지가 + 용도지역 통합 조회) `(L)`
+- [x] `src/app/api/address/search/route.ts` — 주소 자동완성 API (Naver Geocoding, 환경변수 미설정 시 빈 배열 반환) `(S)`
 
 #### 자동 채움 API 테스트 (Playwright MCP)
 
@@ -195,10 +196,10 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### UI 컴포넌트
 
-- [ ] `src/features/property/components/AddressSearch.tsx` — 주소 검색 컴포넌트 (도로명주소 API 연동, 자동완성) `(L)`
-- [ ] `src/features/property/components/NaverMapView.tsx` — Naver Map 컴포넌트 (react-naver-maps, 건물 위치 마커, 주변 실거래 마커 옵션) `(L)`
-- [ ] `src/features/property/components/BuildingInfoCard.tsx` — 자동 채움된 건물 정보 표시/수정 카드 `(M)`
-- [ ] `src/features/property/components/NearbyTransactionList.tsx` — 주변 실거래가 참고치 리스트 `(M)`
+- [x] `src/features/property/components/AddressSearch.tsx` — 주소 검색 컴포넌트 (도로명주소 API 연동, 자동완성) `(L)` — ⚠️ 실제 경로: `src/components/property/AddressSearch.tsx`
+- [x] `src/features/property/components/NaverMapView.tsx` — Naver Map 컴포넌트 (react-naver-maps, 건물 위치 마커, 주변 실거래 마커 옵션) `(L)` — ⚠️ 실제 경로: `src/components/property/NaverMapView.tsx`
+- [x] `src/features/property/components/BuildingInfoCard.tsx` — 자동 채움된 건물 정보 표시/수정 카드 `(M)` — ⚠️ 실제 경로: `src/components/property/BuildingInfoCard.tsx`
+- [x] `src/features/property/components/NearbyTransactionList.tsx` — 주변 실거래가 참고치 리스트 `(M)` — ⚠️ 실제 경로: `src/components/property/NearbyTransactionList.tsx`
 
 #### UI 테스트 (Playwright MCP)
 
@@ -209,7 +210,7 @@ PRD에서 불명확한 부분에 대한 가정:
 
 ### Phase 2 마일스톤
 
-- [ ] 마일스톤 1: 9개 공공데이터 API 중 핵심 5개(건축물대장, 토지대장, 공시지가, 실거래가, 지오코딩) 연동 완료 — API 응답 검증
+- [x] 마일스톤 1: 9개 공공데이터 API 중 핵심 5개(건축물대장, 토지대장, 공시지가, 실거래가, 지오코딩) 연동 완료 — API 응답 검증
 - [ ] 마일스톤 2: 주소 검색 -> 건물 정보 자동 채움 + Naver Map 마커 표시 E2E 동작 — Playwright MCP로 검증
 - [ ] 마일스톤 3: 공공데이터 캐싱 동작 확인 (동일 주소 재검색 시 캐시 히트) — Playwright MCP로 검증
 
