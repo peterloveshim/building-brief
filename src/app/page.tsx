@@ -63,10 +63,10 @@ function ScenarioTablePreview() {
   ];
   return (
     <div
-      className="h-full bg-(--color-surface) px-5 py-4 flex flex-col"
+      className="h-full bg-(--color-surface) p-5 flex flex-col"
       aria-hidden="true"
     >
-      <div className="grid grid-cols-4 text-[10px] font-semibold uppercase tracking-wider text-(--color-muted) border-b border-(--color-border) pb-2">
+      <div className="grid grid-cols-4 text-xs font-semibold uppercase tracking-wider text-(--color-muted) border-b border-(--color-border) pb-2">
         <span>Metric</span>
         <span className="text-center">Bear</span>
         <span className="text-center border-x border-(--color-foreground) mx-1">
@@ -74,7 +74,7 @@ function ScenarioTablePreview() {
         </span>
         <span className="text-center">Bull</span>
       </div>
-      <div className="flex-1 flex flex-col justify-around">
+      <div className="flex-1 flex flex-col justify-between pt-3">
         {rows.map((r) => (
           <div
             key={r.metric}
@@ -82,7 +82,7 @@ function ScenarioTablePreview() {
           >
             <span className="text-(--color-muted)">{r.metric}</span>
             <span className="text-center font-medium">{r.bear}</span>
-            <span className="text-center font-bold border-x border-(--color-foreground) mx-1 py-0.5 text-(--color-accent)">
+            <span className="text-center font-bold border-x border-(--color-foreground) mx-1 text-(--color-accent)">
               {r.base}
             </span>
             <span className="text-center font-medium">{r.bull}</span>
@@ -103,12 +103,12 @@ const KPI_GAUGES = [
 function KpiGaugePreview() {
   return (
     <div
-      className="h-full bg-(--color-surface) px-5 py-4 flex flex-col justify-between"
+      className="h-full bg-(--color-surface) p-5 flex flex-col justify-between"
       aria-hidden="true"
     >
       {KPI_GAUGES.map(({ label, value, pct }) => (
         <div key={label} className="flex items-center gap-3">
-          <span className="w-20 text-[11px] text-(--color-muted) shrink-0">
+          <span className="w-20 text-xs text-(--color-muted) shrink-0">
             {label}
           </span>
           <div className="flex-1 h-2 bg-(--color-surface-alt)">
@@ -117,7 +117,7 @@ function KpiGaugePreview() {
               style={{ width: `${pct}%` }}
             />
           </div>
-          <span className="w-10 text-right text-[11px] font-semibold tabular-nums">
+          <span className="w-10 text-right text-xs font-semibold tabular-nums">
             {value}
           </span>
         </div>
@@ -135,16 +135,14 @@ const SLIDER_PARAMS = [
 function ParameterSliderPreview() {
   return (
     <div
-      className="h-full bg-(--color-surface) px-5 py-4 flex flex-col justify-between"
+      className="h-full bg-(--color-surface) p-5 flex flex-col justify-between"
       aria-hidden="true"
     >
       {SLIDER_PARAMS.map(({ label, value, pct }) => (
         <div key={label} className="flex flex-col gap-1.5">
           <div className="flex justify-between">
-            <span className="text-[11px] text-(--color-muted)">{label}</span>
-            <span className="text-[11px] font-semibold tabular-nums">
-              {value}
-            </span>
+            <span className="text-xs text-(--color-muted)">{label}</span>
+            <span className="text-xs font-semibold tabular-nums">{value}</span>
           </div>
           <div className="relative h-1.5 bg-(--color-surface-alt)">
             <div
