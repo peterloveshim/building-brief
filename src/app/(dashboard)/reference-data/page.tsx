@@ -184,7 +184,10 @@ export default function ReferenceDataPage() {
                   : []
               }
             />
-            <BuildingInfoCard data={buildingInfo} />
+            <BuildingInfoCard
+              data={buildingInfo}
+              onDataChange={(updated) => setBuildingInfo(updated)}
+            />
           </div>
 
           {/* 실거래가 리스트 */}
