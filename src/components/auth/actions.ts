@@ -30,16 +30,26 @@ export async function signUpWithEmail(
 
   const supabase = await createClient();
 
-  const { error } = await supabase.auth.signUp({
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    process.env.NEXT_PUBLIC_APP_URL ??
+    "https://localhost:3000";
+
+  const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
     password: parsed.data.password,
     options: {
-      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback`,
+      emailRedirectTo: `${siteUrl}/auth/callback`,
     },
   });
 
   if (error) {
     return { error: error.message };
+  }
+
+  // 이메일 확인 활성 시 중복 이메일은 에러 없이 identities가 빈 배열로 반환됨
+  if (data.user && data.user.identities?.length === 0) {
+    return { error: "이미 사용 중인 이메일입니다." };
   }
 
   return { success: true };
