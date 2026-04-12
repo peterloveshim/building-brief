@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { calculateAnalysis } from "@/lib/calculations/index";
 import type { AnalysisResult, CalculationInput } from "@/types";
+import type { AssumptionTemplate } from "@/components/wizard/types";
 
 // ── 응답 타입 ───────────────────────────────────────────────
 type AnalysisActionResult = { data: AnalysisResult } | { error: string };
@@ -69,6 +70,8 @@ export async function runAnalysis(
   const input: CalculationInput = {
     property: {
       ...property,
+      underground_floors: property.underground_floors ?? 0,
+      building_standard_price: property.building_standard_price ?? 0,
       usage_type: property.usage_type ?? "",
       built_year: property.built_year ?? 0,
       zoning: property.zoning ?? "",
@@ -92,8 +95,8 @@ export async function runAnalysis(
         cap_rate: output.cap_rate,
         cash_on_cash_return: output.cash_on_cash_return,
         irr: output.irr,
-        npv: output.npv,
-        monthly_cash_flow: output.monthly_cash_flow,
+        npv: Math.round(output.npv),
+        monthly_cash_flow: Math.round(output.monthly_cash_flow),
         dscr: output.dscr,
         annual_cash_flows: output.annual_cash_flows,
         tax_details: output.tax_details,
@@ -137,4 +140,15 @@ export async function getAnalysisResult(
   }
 
   return { data: (data as AnalysisResult) ?? null };
+}
+
+// ── 가정값 템플릿 조회 (Phase 7 전: 빈 배열 반환) ──────────
+// 클라이언트는 localStorage(useAssumptionTemplateStore)에서 직접 읽음
+export async function getAssumptionTemplates(): Promise<
+  | {
+      data: AssumptionTemplate[];
+    }
+  | { error: string }
+> {
+  return { data: [] };
 }
