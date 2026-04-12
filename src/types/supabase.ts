@@ -45,6 +45,8 @@ export type Database = {
           land_area: number;
           building_area: number;
           floors: number;
+          underground_floors: number;
+          building_standard_price: number;
           usage_type: string | null;
           built_year: number | null;
           zoning: string | null;
@@ -64,6 +66,8 @@ export type Database = {
           land_area?: number;
           building_area?: number;
           floors?: number;
+          underground_floors?: number;
+          building_standard_price?: number;
           usage_type?: string | null;
           built_year?: number | null;
           zoning?: string | null;
@@ -83,6 +87,8 @@ export type Database = {
           land_area?: number;
           building_area?: number;
           floors?: number;
+          underground_floors?: number;
+          building_standard_price?: number;
           usage_type?: string | null;
           built_year?: number | null;
           zoning?: string | null;

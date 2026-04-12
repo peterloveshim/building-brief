@@ -28,6 +28,8 @@ export type Property = {
   land_area: number;
   building_area: number;
   floors: number;
+  underground_floors: number; // 지하 층수 (기본값 0)
+  building_standard_price: number; // 건물 시가표준액 총액 (원/㎡ × 건축면적)
   usage_type: string;
   built_year: number;
   zoning: string;
@@ -137,6 +139,7 @@ export type ScenarioParams = {
 // ── 건축물대장 (건물 기본정보) ─────────────────────────────
 export type BuildingRegisterInfo = {
   floors?: number;
+  undergroundFloors?: number;
   totalArea?: number;
   mainUsage?: string;
   builtYear?: number;
@@ -158,7 +161,8 @@ export type LandPriceInfo = {
 
 // ── 건물 시가표준액 ────────────────────────────────────────
 export type BuildingStandardPriceInfo = {
-  standardPrice?: number;
+  standardPricePerSqm?: number; // API 원본값: 원/㎡
+  standardPriceTotal?: number; // 계산값: 원/㎡ × 건축면적(㎡) = 총액(원)
 };
 
 // ── 용도지역/지구 ──────────────────────────────────────────
