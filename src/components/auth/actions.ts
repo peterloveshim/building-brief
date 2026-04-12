@@ -76,6 +76,12 @@ export async function signInWithEmail(
   });
 
   if (error) {
+    if (error.code === "email_not_confirmed") {
+      return {
+        error:
+          "이메일 인증이 완료되지 않았습니다. 받은편지함에서 인증 링크를 확인해 주세요.",
+      };
+    }
     return { error: "이메일 또는 비밀번호가 올바르지 않습니다." };
   }
 
