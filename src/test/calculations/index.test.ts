@@ -13,6 +13,8 @@ const sampleInput: CalculationInput = {
     land_area: 200,
     building_area: 800,
     floors: 5,
+    underground_floors: 0,
+    building_standard_price: 0,
     usage_type: "근린생활시설",
     built_year: 2008,
     zoning: "일반상업지역",

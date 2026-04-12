@@ -169,8 +169,8 @@ describe("Mock 함수들", () => {
       await import("@/lib/public-api/mock/index");
     const result = await mockFetchBuildingStandardPrice("서울시 강남구");
     expect(result).not.toBeNull();
-    expect(result).toHaveProperty("standardPrice");
-    expect(typeof result?.standardPrice).toBe("number");
+    expect(result).toHaveProperty("standardPricePerSqm");
+    expect(typeof result?.standardPricePerSqm).toBe("number");
   });
 
   it("mockFetchBuildingRegister는 건물 정보 객체를 반환한다", async () => {
