@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpIcon, ArrowDownIcon, Check } from "lucide-react";
 import { Header } from "@/components/shared/Header";
+import { createClient } from "@/lib/supabase/server";
 
 export const metadata = {
   title: "Building Brief — 건물 수익성 분석",
@@ -207,7 +208,12 @@ const CTA_BENEFITS = [
   "즉시 이용 가능 · 설치 불필요",
 ] as const;
 
-export default function LandingPage() {
+export default async function LandingPage() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <Header />
@@ -225,18 +231,29 @@ export default function LandingPage() {
               투자 의사결정의 복잡성을 제거합니다.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Link
-                href="/signup"
-                className="rounded-none bg-(--color-foreground) px-6 py-3 text-sm font-medium text-white hover:opacity-90"
-              >
-                무료 베타 참여하기
-              </Link>
-              <Link
-                href="/login"
-                className="rounded-none border border-(--color-border) bg-white px-6 py-3 text-sm font-medium text-(--color-foreground) hover:bg-(--color-surface)"
-              >
-                로그인
-              </Link>
+              {user ? (
+                <Link
+                  href="/properties"
+                  className="rounded-none bg-(--color-foreground) px-6 py-3 text-sm font-medium text-white hover:opacity-90"
+                >
+                  매물 목록 보기
+                </Link>
+              ) : (
+                <>
+                  <Link
+                    href="/signup"
+                    className="rounded-none bg-(--color-foreground) px-6 py-3 text-sm font-medium text-white hover:opacity-90"
+                  >
+                    무료 베타 참여하기
+                  </Link>
+                  <Link
+                    href="/login"
+                    className="rounded-none border border-(--color-border) bg-white px-6 py-3 text-sm font-medium text-(--color-foreground) hover:bg-(--color-surface)"
+                  >
+                    로그인
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -346,10 +363,10 @@ export default function LandingPage() {
           </div>
 
           <Link
-            href="/signup"
+            href={user ? "/properties" : "/signup"}
             className="mt-8 inline-block rounded-none bg-(--color-foreground) px-8 py-3 text-sm font-medium text-white hover:opacity-90"
           >
-            무료 베타 참여하기
+            {user ? "매물 목록 보기" : "무료 베타 참여하기"}
           </Link>
         </div>
       </section>
