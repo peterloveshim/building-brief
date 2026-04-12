@@ -24,7 +24,7 @@ const MOCK_BUILDING_INFO: BuildingAutofillResult = {
   land: { landArea: 312.0, landCategory: "대" },
   landPrice: { officialLandPrice: 18_500_000, priceYear: 2025 },
   zoning: { zoningType: "일반상업지역", farLimit: 800, bcrLimit: 60 },
-  standardPrice: { standardPrice: 2_480_000_000 },
+  standardPrice: { standardPriceTotal: 2_480_000_000 },
 };
 
 const MOCK_REAL_TRANSACTIONS: RealTransactionItem[] = [

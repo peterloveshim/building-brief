@@ -38,12 +38,31 @@ export async function fetchBuildingInfo(
     fetchBuildingStandardPrice(address),
   ]);
 
+  const buildingInfo =
+    buildingResult.status === "fulfilled" && buildingResult.value
+      ? buildingResult.value
+      : undefined;
+
+  const standardPriceRaw =
+    standardPriceResult.status === "fulfilled" && standardPriceResult.value
+      ? standardPriceResult.value
+      : undefined;
+
+  // 총 시가표준액 = 원/㎡ × 건축면적(㎡)
+  const standardPriceWithTotal =
+    standardPriceRaw?.standardPricePerSqm !== undefined &&
+    buildingInfo?.totalArea !== undefined
+      ? {
+          standardPricePerSqm: standardPriceRaw.standardPricePerSqm,
+          standardPriceTotal: Math.round(
+            standardPriceRaw.standardPricePerSqm * buildingInfo.totalArea,
+          ),
+        }
+      : standardPriceRaw;
+
   const data: BuildingAutofillResult = {
     geocoding,
-    building:
-      buildingResult.status === "fulfilled" && buildingResult.value
-        ? buildingResult.value
-        : undefined,
+    building: buildingInfo,
     land:
       landResult.status === "fulfilled" && landResult.value
         ? landResult.value
@@ -56,10 +75,7 @@ export async function fetchBuildingInfo(
       zoningResult.status === "fulfilled" && zoningResult.value
         ? zoningResult.value
         : undefined,
-    standardPrice:
-      standardPriceResult.status === "fulfilled" && standardPriceResult.value
-        ? standardPriceResult.value
-        : undefined,
+    standardPrice: standardPriceWithTotal,
   };
 
   if (buildingResult.status === "rejected") {

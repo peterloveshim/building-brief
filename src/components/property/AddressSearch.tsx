@@ -13,14 +13,17 @@ type AddressSearchProps = {
   onSelect: (address: string) => void;
   placeholder?: string;
   className?: string;
+  /** 재진입 시 표시할 초기 주소값 */
+  initialValue?: string;
 };
 
 export function AddressSearch({
   onSelect,
   placeholder = "주소를 입력하세요",
   className,
+  initialValue,
 }: AddressSearchProps) {
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(initialValue ?? "");
   const [results, setResults] = useState<AddressResult[]>([]);
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"

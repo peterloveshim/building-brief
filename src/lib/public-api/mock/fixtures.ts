@@ -14,6 +14,7 @@ import type {
 // 서울 강남구 테헤란로 427 기준 5층 근린생활시설
 export const MOCK_BUILDING_REGISTER: BuildingRegisterInfo = {
   floors: 5,
+  undergroundFloors: 1,
   totalArea: 820,
   mainUsage: "근린생활시설",
   builtYear: 2008,
@@ -35,9 +36,11 @@ export const MOCK_LAND_PRICE: LandPriceInfo = {
 };
 
 // ── 건물 시가표준액 ────────────────────────────────────────
-// 원/㎡ 기준
+// stdPrice 원본: 원/㎡, 총액은 reference-data/actions.ts에서 건축면적과 곱해 계산
+// 850,000원/㎡ × 820㎡ = 697,000,000원 (약 6.97억)
 export const MOCK_STANDARD_PRICE: BuildingStandardPriceInfo = {
-  standardPrice: 850000,
+  standardPricePerSqm: 850000,
+  standardPriceTotal: 697000000,
 };
 
 // ── 용도지역 ───────────────────────────────────────────────

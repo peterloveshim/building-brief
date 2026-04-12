@@ -130,7 +130,7 @@ export function calculateAnalysis(input: CalculationInput): CalculationOutput {
   // 14. 세금 내역
   const annualPropertyTax = calculatePropertyTax(
     property.official_land_price ?? 0,
-    0,
+    property.building_standard_price ?? 0,
     aggregationType,
   );
   const annualRentalIncomeTax = calculateRentalIncomeTax(

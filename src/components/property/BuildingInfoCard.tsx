@@ -272,11 +272,11 @@ export function BuildingInfoCard({
             onChange={(v) => update("landPrice", "priceYear", v)}
           />
           <EditableMetricRow
-            label="건물 시가표준액"
+            label="시가표준액(원/㎡)"
             inputType="number"
-            rawValue={standardPrice?.standardPrice}
-            unit="원"
-            onChange={(v) => update("standardPrice", "standardPrice", v)}
+            rawValue={standardPrice?.standardPricePerSqm}
+            unit="원/㎡"
+            onChange={(v) => update("standardPrice", "standardPricePerSqm", v)}
           />
         </>
       ) : (
@@ -298,10 +298,18 @@ export function BuildingInfoCard({
             }
           />
           <MetricRow
-            label="건물 시가표준액"
+            label="시가표준액(원/㎡)"
             value={
-              standardPrice?.standardPrice !== undefined
-                ? `${standardPrice.standardPrice.toLocaleString()}원`
+              standardPrice?.standardPricePerSqm !== undefined
+                ? `${standardPrice.standardPricePerSqm.toLocaleString()}원/㎡`
+                : undefined
+            }
+          />
+          <MetricRow
+            label="총 시가표준액"
+            value={
+              standardPrice?.standardPriceTotal !== undefined
+                ? `${standardPrice.standardPriceTotal.toLocaleString()}원`
                 : undefined
             }
           />

@@ -32,8 +32,9 @@ function transform(
   const first = Array.isArray(item) ? item[0] : item;
   if (!first) return null;
 
+  // stdPrice는 원/㎡ 단위 — 총액은 reference-data/actions.ts에서 건축면적과 곱해 계산
   return {
-    standardPrice: first.stdPrice,
+    standardPricePerSqm: first.stdPrice,
   };
 }
 

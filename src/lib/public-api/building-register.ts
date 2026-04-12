@@ -13,6 +13,7 @@ const CACHE_NAME = "building-register";
 type RawBuildingItem = {
   etDong?: string;
   grndFlrCnt?: number;
+  ugrndFlrCnt?: number;
   archArea?: number;
   mainPurpsCdNm?: string;
   useAprDay?: string;
@@ -39,6 +40,7 @@ function transform(raw: RawBuildingResponse): BuildingRegisterInfo | null {
 
   return {
     floors: first.grndFlrCnt,
+    undergroundFloors: first.ugrndFlrCnt,
     totalArea: first.archArea,
     mainUsage: first.mainPurpsCdNm,
     builtYear: first.useAprDay
