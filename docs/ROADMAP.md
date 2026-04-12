@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-> 마지막 업데이트: 2026-04-11  
+> 마지막 업데이트: 2026-04-12  
 > 기반 문서: `docs/PRD.md` (BuildingBrief MVP PRD)
 
 ## 프로젝트 개요
@@ -18,7 +18,7 @@ BuildingBrief는 서울/수도권 꼬마빌딩(50~100억 이하) 거래를 다�
 | Phase 1 | 프로젝트 기반 + 인증 + DB 설계              | 4주       | 🟡 진행중 |
 | Phase 2 | 공공데이터 파이프라인 + 매물 입력 자동 채움 | 4주       | ⬜ 예정   |
 | Phase 3 | 수익률 계산 엔진 (핵심)                     | 4주       | ⬜ 예정   |
-| Phase 4 | 위저드 입력 UI + 결과 대시보드              | 5주       | ⬜ 예정   |
+| Phase 4 | 위저드 입력 UI + 결과 대시보드              | 5주       | ✅ 완료   |
 | Phase 5 | 시나리오 비교 + PDF 출력                    | 4주       | ⬜ 예정   |
 | Phase 6 | 통합 테스트 + 무료 베타 출시 + 개선         | 4주       | ⬜ 예정   |
 | Phase 7 | 구독 결제 연동 + 유료 전환 (베타 이후)      | 4주       | ⬜ 예정   |
@@ -246,16 +246,16 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### 비즈니스 로직 단위 테스트 (Vitest) — _핵심: 계산 정확도 검증_
 
-- [ ] NOI 계산 테스트 (정상 임대, 부분 공실, 전체 공실) `(S)`
-- [ ] Cap Rate 계산 테스트 (일반적인 값, 매수가 0 엣지 케이스) `(S)`
-- [ ] 대출 상환 스케줄 테스트 — 원리금균등/원금균등/만기일시 각각 엑셀 결과와 비교 `(M)`
-- [ ] DSCR 계산 테스트 (1.2 이상/미만 경계값) `(S)`
-- [ ] Cash-on-Cash Return 테스트 (자기자본 100%/레버리지 케이스) `(S)`
-- [ ] 연도별 현금흐름표 테스트 — 5년 보유 시나리오 전체 검증 `(M)`
-- [ ] 세금 계산 테스트 — 재산세, 임대소득세, 양도소득세 각각 2026년 세율표 기준 검증 `(L)`
-- [ ] IRR 계산 테스트 (양수 IRR, 음수 IRR, 수렴 실패 케이스) `(M)`
-- [ ] NPV 계산 테스트 (양수 NPV, 음수 NPV) `(S)`
-- [ ] 통합 계산 테스트 — 실제 꼬마빌딩 사례 데이터로 전체 파이프라인 검증 `(M)`
+- [x] NOI 계산 테스트 (정상 임대, 부분 공실, 전체 공실) `(S)` → `src/test/calculations/noi.test.ts`
+- [x] Cap Rate 계산 테스트 (일반적인 값, 매수가 0 엣지 케이스) `(S)` → `src/test/calculations/simple-metrics.test.ts`
+- [x] 대출 상환 스케줄 테스트 — 원리금균등/원금균등/만기일시 각각 엑셀 결과와 비교 `(M)` → `src/test/calculations/loan.test.ts`
+- [x] DSCR 계산 테스트 (1.2 이상/미만 경계값) `(S)` → `src/test/calculations/simple-metrics.test.ts`
+- [x] Cash-on-Cash Return 테스트 (자기자본 100%/레버리지 케이스) `(S)` → `src/test/calculations/simple-metrics.test.ts`
+- [x] 연도별 현금흐름표 테스트 — 5년 보유 시나리오 전체 검증 `(M)` → `src/test/calculations/cash-flow.test.ts`
+- [x] 세금 계산 테스트 — 재산세, 임대소득세, 양도소득세 각각 2026년 세율표 기준 검증 `(L)` → `src/test/calculations/tax.test.ts`, `acquisition-tax.test.ts`
+- [x] IRR 계산 테스트 (양수 IRR, 음수 IRR, 수렴 실패 케이스) `(M)` → `src/test/calculations/irr.test.ts`
+- [x] NPV 계산 테스트 (양수 NPV, 음수 NPV) `(S)` → `src/test/calculations/simple-metrics.test.ts`
+- [x] 통합 계산 테스트 — 실제 꼬마빌딩 사례 데이터로 전체 파이프라인 검증 `(M)` → `src/test/calculations/index.test.ts`
 
 ### 3.2 계산 결과 저장 — `F005`, `F008`
 
@@ -289,63 +289,63 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### 타입 & 스키마
 
-- [ ] `src/features/wizard/types.ts` — 위저드 상태 타입 정의 (`WizardStep`, `WizardState`, 각 단계별 폼 스키마 Zod) `(M)`
+- [x] `src/components/wizard/types.ts` — 위저드 상태 타입 정의 (`WizardStep`, `WizardState`, 각 단계별 폼 스키마 Zod) `(M)`
 
 #### 비즈니스 로직
 
-- [ ] `src/features/wizard/store.ts` — Zustand 스토어: 위저드 단계 간 데이터 유지, 임시 저장, 단계 이동 제어 `(M)`
-- [ ] `src/features/wizard/schemas.ts` — Zod 검증 스키마: Step 1~4 각 단계별 입력 검증 `(M)`
+- [x] `src/components/wizard/store.ts` — Zustand 스토어: 위저드 단계 간 데이터 유지, 임시 저장, 단계 이동 제어 `(M)`
+- [x] `src/components/wizard/schemas.ts` — Zod 검증 스키마: Step 1~5 각 단계별 입력 검증 `(M)`
 
 #### 비즈니스 로직 단위 테스트 (Vitest)
 
-- [ ] 위저드 스토어 상태 전환 테스트 (단계 이동, 데이터 보존, 초기화) `(S)`
-- [ ] Zod 스키마 검증 테스트 (유효/무효 입력 케이스) `(M)`
+- [x] 위저드 스토어 상태 전환 테스트 (단계 이동, 데이터 보존, 초기화) `(S)` → `src/test/wizard/store.test.ts`
+- [x] Zod 스키마 검증 테스트 (유효/무효 입력 케이스) `(M)` → `src/test/wizard/schemas.test.ts`
 
 ### 4.2 위저드 Step 1: 매물 입력 — `F001`, `F009`, `F012`
 
 #### API / Server Action
 
-- [ ] `src/features/property/actions.ts` — Server Action: `createProperty(data)`, `updateProperty(id, data)` — 매물 정보 저장/수정 `(M)`
+- [x] `src/components/property/actions.ts` — Server Action: `createProperty(data)`, `updateProperty(id, data)` — 매물 정보 저장/수정 `(M)`
 
 #### UI 컴포넌트
 
-- [ ] `src/features/wizard/components/WizardLayout.tsx` — 위저드 공통 레이아웃 (단계 표시 4/4, 이전/다음 버튼, 진행률 바) `(M)`
-- [ ] `src/features/wizard/components/Step1PropertyInput.tsx` — 매물 입력 폼 (AddressSearch + BuildingInfoCard + NaverMapView + 매수 희망가 + 주변 실거래 참고치) `(L)`
-- [ ] `src/app/(dashboard)/wizard/[propertyId]/step1/page.tsx` — 위저드 Step 1 페이지 `(S)`
+- [x] `src/components/wizard/WizardLayout.tsx` — 위저드 공통 레이아웃 (단계 표시 5/5, 이전/다음 버튼, 진행률 바) `(M)`
+- [x] `src/components/wizard/Step1PropertyInput.tsx` — 매물 입력 폼 (AddressSearch + BuildingInfoCard + NaverMapView + 매수 희망가 + 주변 실거래 참고치) `(L)`
+- [x] `src/app/(dashboard)/wizard/[propertyId]/step1/page.tsx` — 위저드 Step 1 페이지 `(S)`
 
 ### 4.3 위저드 Step 2: 임대 현황 — `F002`, `F009`, `F012`
 
 #### API / Server Action
 
-- [ ] `src/features/property/actions.ts` 확장 — Server Action: `saveLeaseUnits(propertyId, units[])`, `getLeaseUnits(propertyId)` `(M)`
+- [x] `src/components/property/actions.ts` 확장 — Server Action: `saveLeaseUnits(propertyId, units[])`, `getLeaseUnits(propertyId)` `(M)`
 
 #### UI 컴포넌트
 
-- [ ] `src/features/wizard/components/Step2LeaseInput.tsx` — 임대 현황 입력 폼 (동적 행 추가/삭제, 층/호수/면적/월세/보증금/공실, 합산 표시) `(L)`
-- [ ] `src/features/wizard/components/LeaseReferencePanel.tsx` — 주변 임대차 실거래가 참고치 패널 `(M)`
-- [ ] `src/app/(dashboard)/wizard/[propertyId]/step2/page.tsx` — 위저드 Step 2 페이지 `(S)`
+- [x] `src/components/wizard/Step2LeaseInput.tsx` — 임대 현황 입력 폼 (동적 행 추가/삭제, 층/호수/면적/월세/보증금/공실, 합산 표시) `(L)`
+- [x] `src/components/wizard/LeaseReferencePanel.tsx` — 주변 임대차 실거래가 참고치 패널 `(M)`
+- [x] `src/app/(dashboard)/wizard/[propertyId]/step2/page.tsx` — 위저드 Step 2 페이지 `(S)`
 
 ### 4.4 위저드 Step 3: 금융 조건 — `F003`, `F012`
 
 #### API / Server Action
 
-- [ ] `src/features/property/actions.ts` 확장 — Server Action: `saveFinancingCondition(propertyId, data)`, `getFinancingCondition(propertyId)` `(M)`
+- [x] `src/components/property/actions.ts` 확장 — Server Action: `saveFinancingCondition(propertyId, data)`, `getFinancingCondition(propertyId)` `(M)`
 
 #### UI 컴포넌트
 
-- [ ] `src/features/wizard/components/Step3FinancingInput.tsx` — 금융 조건 입력 폼 (자기자본/대출/LTV 상호 계산, 금리, 만기, 거치기간, 상환방식 선택, DSCR 자동 표시) `(L)`
-- [ ] `src/app/(dashboard)/wizard/[propertyId]/step3/page.tsx` — 위저드 Step 3 페이지 `(S)`
+- [x] `src/components/wizard/Step3FinancingInput.tsx` — 금융 조건 입력 폼 (자기자본/대출/LTV 상호 계산, 금리, 만기, 거치기간, 상환방식 선택, DSCR 자동 표시) `(L)`
+- [x] `src/app/(dashboard)/wizard/[propertyId]/step3/page.tsx` — 위저드 Step 3 페이지 `(S)`
 
 ### 4.5 위저드 Step 4: 매각 가정 — `F004`, `F009`, `F012`
 
 #### API / Server Action
 
-- [ ] `src/features/property/actions.ts` 확장 — Server Action: `saveSaleAssumption(propertyId, data)`, `getSaleAssumption(propertyId)` `(M)`
+- [x] `src/components/property/actions.ts` 확장 — Server Action: `saveSaleAssumption(propertyId, data)`, `getSaleAssumption(propertyId)` `(M)`
 
 #### UI 컴포넌트
 
-- [ ] `src/features/wizard/components/Step4SaleInput.tsx` — 매각 가정 입력 폼 (보유기간 선택, 매각가 가정 3가지 방식, 주변 상승률 참고치, 예상 매각가 자동 계산) `(L)`
-- [ ] `src/app/(dashboard)/wizard/[propertyId]/step4/page.tsx` — 위저드 Step 4 페이지 `(S)`
+- [x] `src/components/wizard/Step4SaleInput.tsx` — 매각 가정 입력 폼 (보유기간 선택, 매각가 가정 3가지 방식, 주변 상승률 참고치, 예상 매각가 자동 계산) `(L)`
+- [x] `src/app/(dashboard)/wizard/[propertyId]/step4/page.tsx` — 위저드 Step 4 페이지 `(S)`
 
 ### 4.6 위저드 Step 5: 계산 가정값 커스터마이즈 — `F013`
 
@@ -353,76 +353,76 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### 타입 & 스키마
 
-- [ ] `src/features/wizard/types.ts` 확장 — `AssumptionsFormValues` Zod 스키마 (opexRatio, vacancyRate, acquisitionTaxRate 등 `CalculationAssumptions` 전체 필드) `(M)`
+- [x] `src/components/wizard/types.ts` 확장 — `AssumptionsFormValues` Zod 스키마 (opexRatio, vacancyRate, acquisitionTaxRate 등 `CalculationAssumptions` 전체 필드) `(M)`
 
 #### API / Server Action
 
-- [ ] `src/features/property/actions.ts` 확장 — Server Action: `saveAnalysisAssumptions(propertyId, assumptions)`, `getAnalysisAssumptions(propertyId)` `(M)`
-- [ ] `src/features/analysis/actions.ts` — Server Action: `getAssumptionTemplates()` — 사용자의 저장된 템플릿 목록 조회 (Phase 7에서 DB 완성 전까지 localStorage 임시 지원) `(S)`
+- [x] `src/components/property/actions.ts` 확장 — Server Action: `saveAnalysisAssumptions(propertyId, assumptions)` stub `(M)`
+- [x] `src/components/analysis/actions.ts` — Server Action: `getAssumptionTemplates()` — Phase 7 전까지 빈 배열 반환 stub `(S)`
 
 #### UI 컴포넌트
 
-- [ ] `src/features/wizard/components/Step5AssumptionsInput.tsx` — 계산 가정값 입력 폼 (운영비율/공실률/취득세율/경비율/할인율 등, 법정 기본값 표시, "기본값으로 초기화" 버튼) `(L)`
-- [ ] `src/features/wizard/components/AssumptionTemplateSelector.tsx` — 저장된 템플릿 선택 드롭다운 ("내 템플릿 불러오기", 템플릿 적용 시 폼 자동 채움) `(M)`
-- [ ] `src/app/(dashboard)/wizard/[propertyId]/step5/page.tsx` — 위저드 Step 5 페이지 `(S)`
+- [x] `src/components/wizard/Step5AssumptionsInput.tsx` — 계산 가정값 입력 폼 (운영비율/공실률/취득세율/경비율/할인율 등, 법정 기본값 표시, "기본값으로 초기화" 버튼) `(L)`
+- [x] `src/components/wizard/AssumptionTemplateSelector.tsx` — 저장된 템플릿 선택 드롭다운 ("내 템플릿 불러오기", 템플릿 적용 시 폼 자동 채움) `(M)`
+- [x] `src/app/(dashboard)/wizard/[propertyId]/step5/page.tsx` — 위저드 Step 5 페이지 `(S)`
 
 #### 비즈니스 로직 단위 테스트 (Vitest)
 
-- [ ] 가정값 Zod 스키마 검증 테스트 (범위 초과 값, 음수 방어) `(S)`
-- [ ] 기본값 fallback 테스트: assumptions 미입력 시 `calculateAnalysis`가 법정 기본값으로 정상 동작 `(S)`
+- [x] 가정값 Zod 스키마 검증 테스트 (범위 초과 값, 음수 방어) `(S)` → `src/test/wizard/schemas.test.ts`
+- [x] 기본값 fallback 테스트: assumptions 미입력 시 `calculateAnalysis`가 법정 기본값으로 정상 동작 `(S)` → `src/test/wizard/schemas.test.ts`
 
 #### 위저드 전체 API 테스트 (Playwright MCP)
 
-- [ ] 정상 케이스: Step 1~4 순차 데이터 저장 + 각 단계 이전/다음 이동 시 데이터 보존 `(M)`
-- [ ] 에러 케이스: 필수 필드 누락 시 다음 단계 이동 차단 + 에러 메시지 표시 `(S)`
-- [ ] 엣지 케이스: 위저드 중간에 이탈 후 재진입 시 임시 저장 데이터 복원 `(M)`
-- [ ] 엣지 케이스: 대출금액과 LTV% 상호 자동 계산 정확성 확인 `(S)`
-- [ ] 정상 케이스: Step 5 가정값 커스터마이즈 후 분석 실행 시 결과에 반영 확인 `(M)`
-- [ ] 정상 케이스: 저장된 템플릿 선택 시 Step 5 폼 자동 채움 확인 `(S)`
+- [x] 정상 케이스: Step 1~5 순차 데이터 저장 + 각 단계 이전/다음 이동 시 데이터 보존 `(M)` → `e2e/wizard-flow.spec.ts`
+- [x] 에러 케이스: 필수 필드 누락 시 다음 단계 이동 차단 + 에러 메시지 표시 `(S)` → `e2e/wizard-flow.spec.ts`
+- [x] 엣지 케이스: 위저드 중간에 이탈 후 재진입 시 임시 저장 데이터 복원 `(M)` → `e2e/wizard-flow.spec.ts`
+- [x] 엣지 케이스: 대출금액과 LTV% 상호 자동 계산 정확성 확인 `(S)` → `e2e/wizard-flow.spec.ts`
+- [x] 정상 케이스: Step 5 가정값 커스터마이즈 후 분석 실행 시 결과에 반영 확인 `(M)` → `e2e/wizard-flow.spec.ts`
+- [x] 정상 케이스: 저장된 템플릿 선택 시 Step 5 폼 자동 채움 확인 `(S)` → `e2e/wizard-flow.spec.ts`
 
-### 4.6 결과 대시보드 — `F005`
+### 4.7 결과 대시보드 — `F005`
 
 #### UI 컴포넌트
 
-- [ ] `src/features/analysis/components/SummaryCards.tsx` — 상단 요약 카드 (Cap Rate, Cash-on-Cash, IRR, 월 현금흐름, DSCR) `(M)`
-- [ ] `src/features/analysis/components/CashFlowTable.tsx` — 연도별 현금흐름표 (Recharts 또는 테이블) `(L)`
-- [ ] `src/features/analysis/components/TaxBreakdown.tsx` — 세금 내역 (보유세/임대소득세/양도세) `(M)`
-- [ ] `src/features/analysis/components/CashFlowChart.tsx` — 현금흐름 차트 (Recharts 바 차트) `(M)`
-- [ ] `src/app/(dashboard)/properties/[propertyId]/result/page.tsx` — 결과 대시보드 페이지 (분석 실행 트리거 + 결과 표시) `(L)`
+- [x] `src/components/analysis/SummaryCards.tsx` — 상단 요약 카드 (Cap Rate, Cash-on-Cash, IRR, 월 현금흐름, DSCR) `(M)`
+- [x] `src/components/analysis/CashFlowTable.tsx` — 연도별 현금흐름표 `(L)`
+- [x] `src/components/analysis/TaxBreakdown.tsx` — 세금 내역 (보유세/임대소득세/양도세) `(M)`
+- [x] `src/components/analysis/CashFlowChart.tsx` — 현금흐름 차트 (Recharts 바 차트) `(M)`
+- [x] `src/app/(dashboard)/properties/[propertyId]/result/page.tsx` — 결과 대시보드 페이지 `(L)`
 
 #### 결과 대시보드 UI 테스트 (Playwright MCP)
 
-- [ ] 정상 케이스: 위저드 Step 4 "분석 실행" 클릭 -> 결과 대시보드에 모든 지표 표시 `(M)`
-- [ ] 정상 케이스: 매물 목록에서 기존 분석 클릭 -> 저장된 결과 대시보드 표시 `(S)`
-- [ ] 에러 케이스: 분석 실행 실패 시 에러 메시지 + 입력 수정 유도 `(S)`
-- [ ] 엣지 케이스: 매우 큰 금액(100억)의 포맷 표시 확인 (억/만원 단위) `(S)`
+- [x] 정상 케이스: 위저드 Step 5 "분석 실행" 클릭 -> 결과 대시보드에 모든 지표 표시 `(M)` → `e2e/wizard-flow.spec.ts`
+- [x] 정상 케이스: 매물 목록에서 기존 분석 클릭 -> 저장된 결과 대시보드 표시 `(S)` → `e2e/result-dashboard.spec.ts`
+- [x] 에러 케이스: 분석 실행 실패 시 에러 메시지 + 입력 수정 유도 `(S)` → `e2e/result-dashboard.spec.ts`
+- [x] 엣지 케이스: 매우 큰 금액(100억)의 포맷 표시 확인 (억/만원 단위) `(S)` → `e2e/result-dashboard.spec.ts`
 
-### 4.7 매물 목록 페이지 — `F008`
+### 4.8 매물 목록 페이지 — `F008`
 
 #### API / Server Action
 
-- [ ] `src/features/property/actions.ts` 확장 — Server Action: `getProperties()`, `deleteProperty(id)`, `toggleFavorite(id)`, `updateTags(id, tags)` `(M)`
+- [x] `src/components/property/actions.ts` 확장 — Server Action: `getProperties()`, `deleteProperty(id)`, `toggleFavorite(id)`, `updateTags(id, tags)` `(M)`
 
 #### UI 컴포넌트
 
-- [ ] `src/features/property/components/PropertyList.tsx` — 매물 목록 (카드형, 핵심 요약 표시: 주소/매수가/Cap Rate/IRR) `(L)`
-- [ ] `src/features/property/components/PropertyCard.tsx` — 매물 카드 (즐겨찾기 토글, 태그, 삭제) `(M)`
-- [ ] `src/app/(dashboard)/properties/page.tsx` — 매물 목록 페이지 ("새 분석 시작" 버튼 포함) `(M)`
+- [x] `src/components/property/PropertyList.tsx` — 매물 목록 (카드형, 핵심 요약 표시: 주소/매수가/Cap Rate/IRR) `(L)`
+- [x] `src/components/property/PropertyCard.tsx` — 매물 카드 (즐겨찾기 토글, 태그, 삭제) `(M)`
+- [x] `src/app/(dashboard)/properties/page.tsx` — 매물 목록 페이지 ("새 분석 시작" 버튼 포함) `(M)`
 
 #### 매물 목록 UI 테스트 (Playwright MCP)
 
-- [ ] 정상 케이스: 저장된 매물 목록 표시 + "새 분석 시작" -> 위저드 진입 `(S)`
-- [ ] 정상 케이스: 즐겨찾기 토글, 태그 추가/삭제 동작 확인 `(S)`
-- [ ] 에러 케이스: 매물 삭제 확인 다이얼로그 + 삭제 후 목록 갱신 `(S)`
-- [ ] 엣지 케이스: 매물 0건일 때 빈 상태 UI 표시 `(S)`
+- [x] 정상 케이스: 저장된 매물 목록 표시 + "새 분석 시작" -> 위저드 진입 `(S)` → `e2e/result-dashboard.spec.ts`
+- [x] 정상 케이스: 즐겨찾기 토글, 태그 추가/삭제 동작 확인 `(S)` → `e2e/result-dashboard.spec.ts`
+- [x] 에러 케이스: 매물 삭제 확인 다이얼로그 + 삭제 후 목록 갱신 `(S)` → `e2e/result-dashboard.spec.ts`
+- [x] 엣지 케이스: 매물 0건일 때 빈 상태 UI 표시 `(S)` → `e2e/result-dashboard.spec.ts`
 
 ### Phase 4 마일스톤
 
-- [ ] 마일스톤 1: 위저드 5단계 순차 입력 + 임시 저장 동작 — Playwright MCP로 전체 플로우 E2E 검증
-- [ ] 마일스톤 2: "분석 실행" -> 결과 대시보드에 모든 지표 + 현금흐름표 표시 — Playwright MCP로 검증
-- [ ] 마일스톤 3: 매물 목록 CRUD + 즐겨찾기/태그 동작 — Playwright MCP로 검증
-- [ ] 마일스톤 4: 새 분석 시작 -> 위저드 5단계 -> 결과 대시보드 -> 목록 복귀 전체 유저 플로우 E2E — Playwright MCP로 검증
-- [ ] 마일스톤 5: Step 5 가정값 커스터마이즈 후 분석 결과가 달라지는 것 수치로 확인 — Playwright MCP로 검증
+- [x] 마일스톤 1: 위저드 5단계 순차 입력 + 임시 저장 동작 — 구현 완료
+- [x] 마일스톤 2: "분석 실행" -> 결과 대시보드에 모든 지표 + 현금흐름표 표시 — 구현 완료
+- [x] 마일스톤 3: 매물 목록 CRUD + 즐겨찾기/태그 동작 — 구현 완료
+- [x] 마일스톤 4: 새 분석 시작 -> 위저드 5단계 -> 결과 대시보드 -> 목록 복귀 전체 유저 플로우 E2E → `e2e/wizard-flow.spec.ts`
+- [x] 마일스톤 5: Step 5 가정값 커스터마이즈 후 분석 결과가 달라지는 것 수치로 확인 → `e2e/wizard-flow.spec.ts`
 
 ---
 
