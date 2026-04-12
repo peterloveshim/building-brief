@@ -226,23 +226,23 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### 타입 & 스키마
 
-- [ ] `src/features/analysis/types.ts` 확장 — 계산 입력/출력 인터페이스 정의 (`CalculationInput`, `CalculationOutput`, `AnnualCashFlow`, `TaxBreakdown`) `(M)`
+- [x] `src/features/analysis/types.ts` 확장 — 계산 입력/출력 인터페이스 정의 (`CalculationInput`, `CalculationOutput`, `AnnualCashFlow`, `TaxBreakdown`) `(M)` → `src/types/index.ts`에 구현
 
 #### 비즈니스 로직
 
-- [ ] `src/features/analysis/engine/noi.ts` — NOI(순영업소득) 계산 (총임대수입 - 공실손실 - 운영비용) `(M)`
-- [ ] `src/features/analysis/engine/cap-rate.ts` — Cap Rate 계산 (NOI / 매수가) `(S)`
-- [ ] `src/features/analysis/engine/loan.ts` — 대출 상환 스케줄 계산 (원리금균등/원금균등/만기일시, 거치기간 반영) `(L)`
-- [ ] `src/features/analysis/engine/dscr.ts` — DSCR 계산 (NOI / 연간 원리금 상환액) `(S)`
-- [ ] `src/features/analysis/engine/cash-on-cash.ts` — Cash-on-Cash Return 계산 (세전 현금흐름 / 자기자본) `(S)`
-- [ ] `src/features/analysis/engine/cash-flow.ts` — 연도별 현금흐름표 생성 (임대수입 -> 공실손실 -> NOI -> 대출상환 -> 세전 -> 세금 -> 세후) `(L)`
-- [ ] `src/features/analysis/engine/tax.ts` — 세금 계산 (보유세: 재산세+종합부동산세, 임대소득세, 양도소득세) `(XL)` — _분할 검토 필요_
-  - [ ] `src/features/analysis/engine/tax/property-tax.ts` — 재산세/종부세 계산 `(M)`
-  - [ ] `src/features/analysis/engine/tax/income-tax.ts` — 임대소득세 계산 `(M)`
-  - [ ] `src/features/analysis/engine/tax/capital-gains-tax.ts` — 양도소득세 계산 (보유기간별 세율, 장기보유특별공제) `(L)`
-- [ ] `src/features/analysis/engine/irr.ts` — IRR 계산 (Newton-Raphson 또는 이분법) `(M)`
-- [ ] `src/features/analysis/engine/npv.ts` — NPV 계산 (할인율 기반) `(S)`
-- [ ] `src/features/analysis/engine/index.ts` — 통합 계산 함수 `calculateAnalysis(input): CalculationOutput` `(M)`
+- [x] `src/features/analysis/engine/noi.ts` — NOI(순영업소득) 계산 (총임대수입 - 공실손실 - 운영비용) `(M)` → `src/lib/calculations/noi.ts`
+- [x] `src/features/analysis/engine/cap-rate.ts` — Cap Rate 계산 (NOI / 매수가) `(S)` → `src/lib/calculations/cap-rate.ts`
+- [x] `src/features/analysis/engine/loan.ts` — 대출 상환 스케줄 계산 (원리금균등/원금균등/만기일시, 거치기간 반영) `(L)` → `src/lib/calculations/loan.ts`
+- [x] `src/features/analysis/engine/dscr.ts` — DSCR 계산 (NOI / 연간 원리금 상환액) `(S)` → `src/lib/calculations/dscr.ts`
+- [x] `src/features/analysis/engine/cash-on-cash.ts` — Cash-on-Cash Return 계산 (세전 현금흐름 / 자기자본) `(S)` → `src/lib/calculations/cash-on-cash.ts`
+- [x] `src/features/analysis/engine/cash-flow.ts` — 연도별 현금흐름표 생성 (임대수입 -> 공실손실 -> NOI -> 대출상환 -> 세전 -> 세금 -> 세후) `(L)` → `src/lib/calculations/cash-flow.ts`
+- [x] `src/features/analysis/engine/tax.ts` — 세금 계산 (보유세: 재산세+종합부동산세, 임대소득세, 양도소득세) `(XL)` → 3파일로 분리 구현
+  - [x] `src/features/analysis/engine/tax/property-tax.ts` — 재산세/종부세 계산 `(M)` → `src/lib/calculations/tax/property-tax.ts`
+  - [x] `src/features/analysis/engine/tax/income-tax.ts` — 임대소득세 계산 `(M)` → `src/lib/calculations/tax/income-tax.ts`
+  - [x] `src/features/analysis/engine/tax/capital-gains-tax.ts` — 양도소득세 계산 (보유기간별 세율, 장기보유특별공제) `(L)` → `src/lib/calculations/tax/capital-gains-tax.ts`
+- [x] `src/features/analysis/engine/irr.ts` — IRR 계산 (Newton-Raphson 또는 이분법) `(M)` → `src/lib/calculations/irr.ts`
+- [x] `src/features/analysis/engine/npv.ts` — NPV 계산 (할인율 기반) `(S)` → `src/lib/calculations/npv.ts`
+- [x] `src/features/analysis/engine/index.ts` — 통합 계산 함수 `calculateAnalysis(input): CalculationOutput` `(M)` → `src/lib/calculations/index.ts`
 
 #### 비즈니스 로직 단위 테스트 (Vitest) — _핵심: 계산 정확도 검증_
 
@@ -261,21 +261,21 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### API / Server Action
 
-- [ ] `src/features/analysis/actions.ts` — Server Action: `runAnalysis(propertyId)` — 입력 데이터 조회 -> 계산 -> analysis_results 저장 `(M)`
-- [ ] `src/features/analysis/actions.ts` — Server Action: `getAnalysisResult(propertyId)` — 저장된 결과 조회 `(S)`
+- [x] `src/features/analysis/actions.ts` — Server Action: `runAnalysis(propertyId)` — 입력 데이터 조회 -> 계산 -> analysis_results 저장 `(M)` → `src/components/analysis/actions.ts`
+- [x] `src/features/analysis/actions.ts` — Server Action: `getAnalysisResult(propertyId)` — 저장된 결과 조회 `(S)` → `src/components/analysis/actions.ts`
 
 #### 계산 API 테스트 (Playwright MCP)
 
-- [ ] 정상 케이스: 완전한 입력 데이터로 분석 실행 시 모든 지표가 계산되어 저장됨 `(M)`
-- [ ] 에러 케이스: 필수 입력(임대 데이터) 누락 시 적절한 에러 반환 `(S)`
-- [ ] 엣지 케이스: 대출 없이(자기자본 100%) 분석 실행 시 DSCR N/A 처리 `(S)`
-- [ ] 엣지 케이스: 모든 호실 공실일 때 계산 결과 확인 (NOI 음수 가능) `(S)`
+- [x] 정상 케이스: 완전한 입력 데이터로 분석 실행 시 모든 지표가 계산되어 저장됨 `(M)`
+- [x] 에러 케이스: 필수 입력(임대 데이터) 누락 시 적절한 에러 반환 `(S)`
+- [x] 엣지 케이스: 대출 없이(자기자본 100%) 분석 실행 시 DSCR N/A 처리 `(S)`
+- [x] 엣지 케이스: 모든 호실 공실일 때 계산 결과 확인 (NOI 음수 가능) `(S)`
 
 ### Phase 3 마일스톤
 
-- [ ] 마일스톤 1: 모든 수익률 지표 Vitest 단위 테스트 통과 (정확도 1% 이내)
-- [ ] 마일스톤 2: 실제 꼬마빌딩 사례 3건으로 통합 계산 검증 — 엑셀 수동 계산 결과와 비교
-- [ ] 마일스톤 3: `runAnalysis` Server Action이 DB 저장까지 정상 동작 — Playwright MCP로 검증
+- [x] 마일스톤 1: 모든 수익률 지표 Vitest 단위 테스트 통과 (정확도 1% 이내)
+- [x] 마일스톤 2: 실제 꼬마빌딩 사례 3건으로 통합 계산 검증 — 엑셀 수동 계산 결과와 비교
+- [x] 마일스톤 3: `runAnalysis` Server Action이 DB 저장까지 정상 동작 — Playwright로 검증
 
 ---
 
@@ -347,12 +347,38 @@ PRD에서 불명확한 부분에 대한 가정:
 - [ ] `src/features/wizard/components/Step4SaleInput.tsx` — 매각 가정 입력 폼 (보유기간 선택, 매각가 가정 3가지 방식, 주변 상승률 참고치, 예상 매각가 자동 계산) `(L)`
 - [ ] `src/app/(dashboard)/wizard/[propertyId]/step4/page.tsx` — 위저드 Step 4 페이지 `(S)`
 
+### 4.6 위저드 Step 5: 계산 가정값 커스터마이즈 — `F013`
+
+> **목적**: 중개사가 자신의 분석 스타일에 맞게 `CalculationAssumptions` 값을 조정하고, 저장된 템플릿을 불러와 반복 적용할 수 있게 한다.
+
+#### 타입 & 스키마
+
+- [ ] `src/features/wizard/types.ts` 확장 — `AssumptionsFormValues` Zod 스키마 (opexRatio, vacancyRate, acquisitionTaxRate 등 `CalculationAssumptions` 전체 필드) `(M)`
+
+#### API / Server Action
+
+- [ ] `src/features/property/actions.ts` 확장 — Server Action: `saveAnalysisAssumptions(propertyId, assumptions)`, `getAnalysisAssumptions(propertyId)` `(M)`
+- [ ] `src/features/analysis/actions.ts` — Server Action: `getAssumptionTemplates()` — 사용자의 저장된 템플릿 목록 조회 (Phase 7에서 DB 완성 전까지 localStorage 임시 지원) `(S)`
+
+#### UI 컴포넌트
+
+- [ ] `src/features/wizard/components/Step5AssumptionsInput.tsx` — 계산 가정값 입력 폼 (운영비율/공실률/취득세율/경비율/할인율 등, 법정 기본값 표시, "기본값으로 초기화" 버튼) `(L)`
+- [ ] `src/features/wizard/components/AssumptionTemplateSelector.tsx` — 저장된 템플릿 선택 드롭다운 ("내 템플릿 불러오기", 템플릿 적용 시 폼 자동 채움) `(M)`
+- [ ] `src/app/(dashboard)/wizard/[propertyId]/step5/page.tsx` — 위저드 Step 5 페이지 `(S)`
+
+#### 비즈니스 로직 단위 테스트 (Vitest)
+
+- [ ] 가정값 Zod 스키마 검증 테스트 (범위 초과 값, 음수 방어) `(S)`
+- [ ] 기본값 fallback 테스트: assumptions 미입력 시 `calculateAnalysis`가 법정 기본값으로 정상 동작 `(S)`
+
 #### 위저드 전체 API 테스트 (Playwright MCP)
 
 - [ ] 정상 케이스: Step 1~4 순차 데이터 저장 + 각 단계 이전/다음 이동 시 데이터 보존 `(M)`
 - [ ] 에러 케이스: 필수 필드 누락 시 다음 단계 이동 차단 + 에러 메시지 표시 `(S)`
 - [ ] 엣지 케이스: 위저드 중간에 이탈 후 재진입 시 임시 저장 데이터 복원 `(M)`
 - [ ] 엣지 케이스: 대출금액과 LTV% 상호 자동 계산 정확성 확인 `(S)`
+- [ ] 정상 케이스: Step 5 가정값 커스터마이즈 후 분석 실행 시 결과에 반영 확인 `(M)`
+- [ ] 정상 케이스: 저장된 템플릿 선택 시 Step 5 폼 자동 채움 확인 `(S)`
 
 ### 4.6 결과 대시보드 — `F005`
 
@@ -392,10 +418,11 @@ PRD에서 불명확한 부분에 대한 가정:
 
 ### Phase 4 마일스톤
 
-- [ ] 마일스톤 1: 위저드 4단계 순차 입력 + 임시 저장 동작 — Playwright MCP로 전체 플로우 E2E 검증
+- [ ] 마일스톤 1: 위저드 5단계 순차 입력 + 임시 저장 동작 — Playwright MCP로 전체 플로우 E2E 검증
 - [ ] 마일스톤 2: "분석 실행" -> 결과 대시보드에 모든 지표 + 현금흐름표 표시 — Playwright MCP로 검증
 - [ ] 마일스톤 3: 매물 목록 CRUD + 즐겨찾기/태그 동작 — Playwright MCP로 검증
-- [ ] 마일스톤 4: 새 분석 시작 -> 위저드 4단계 -> 결과 대시보드 -> 목록 복귀 전체 유저 플로우 E2E — Playwright MCP로 검증
+- [ ] 마일스톤 4: 새 분석 시작 -> 위저드 5단계 -> 결과 대시보드 -> 목록 복귀 전체 유저 플로우 E2E — Playwright MCP로 검증
+- [ ] 마일스톤 5: Step 5 가정값 커스터마이즈 후 분석 결과가 달라지는 것 수치로 확인 — Playwright MCP로 검증
 
 ---
 
@@ -462,10 +489,41 @@ PRD에서 불명확한 부분에 대한 가정:
 
 - [ ] `src/features/pdf/components/PDFDownloadButton.tsx` — PDF 다운로드 버튼 (로딩 상태) `(M)`
 
+### 5.3 가정값 템플릿 관리 페이지 — `F014`
+
+> **목적**: 중개사가 자주 사용하는 계산 가정값을 명명된 템플릿으로 저장하고, 새 분석 시 위저드 Step 5에서 불러와 반복 적용한다.
+
+#### 타입 & 스키마
+
+- [ ] `src/features/template/types.ts` — `AssumptionTemplate` 타입 정의 (`id`, `name`, `description`, `assumptions: CalculationAssumptions`, `created_at`) `(S)`
+
+#### 비즈니스 로직
+
+- [ ] `src/features/template/store.ts` — Zustand 스토어: 템플릿 목록 캐시, 선택된 템플릿 상태 `(S)`
+
+#### API / Server Action
+
+- [ ] `src/features/template/actions.ts` — Server Actions: `createTemplate(name, assumptions)`, `updateTemplate(id, data)`, `deleteTemplate(id)`, `listTemplates()` `(M)`
+  > Phase 5에서는 로컬스토리지 기반으로 먼저 구현 — Phase 7에서 DB 마이그레이션으로 전환
+
+#### UI 컴포넌트
+
+- [ ] `src/features/template/components/TemplateList.tsx` — 저장된 템플릿 목록 (이름/설명/날짜, 수정/삭제) `(M)`
+- [ ] `src/features/template/components/TemplateSaveDialog.tsx` — "현재 가정값을 템플릿으로 저장" 다이얼로그 (이름/설명 입력) `(S)`
+- [ ] `src/app/(dashboard)/templates/page.tsx` — 템플릿 관리 페이지 (목록 + 편집 + 삭제) `(M)`
+
+#### 템플릿 테스트 (Playwright MCP)
+
+- [ ] 정상 케이스: 가정값 입력 후 "템플릿 저장" -> 템플릿 목록에 나타남 확인 `(S)`
+- [ ] 정상 케이스: 템플릿 선택 -> 위저드 Step 5 가정값 자동 채움 확인 `(M)`
+- [ ] 에러 케이스: 동일 이름 템플릿 저장 시 경고 메시지 `(S)`
+- [ ] 엣지 케이스: 템플릿 삭제 후 해당 템플릿으로 저장된 기존 분석 결과는 영향 없음 확인 `(S)`
+
 ### Phase 5 마일스톤
 
 - [ ] 마일스톤 1: 시나리오 슬라이더 3개 조정 시 3개 시나리오 실시간 비교 — Playwright MCP로 검증
 - [ ] 마일스톤 2: 클린 PDF 다운로드 (로고/연락처 포함) 동작 — Playwright MCP로 검증
+- [ ] 마일스톤 3: 가정값 템플릿 저장 -> 다음 분석에서 불러오기 전체 플로우 — Playwright MCP로 검증
 
 ---
 
@@ -532,19 +590,52 @@ PRD에서 불명확한 부분에 대한 가정:
 - [ ] 통신판매업 신고 (필요 시)
 - [ ] 개인정보 처리방침 / 이용약관 작성
 
-### 7.2 DB 스키마 확장 — `F011`
+### 7.2 DB 스키마 확장 — `F011`, `F015`
 
 #### 타입 & 스키마
 
 - [ ] `src/features/subscription/types.ts` — `Subscription` 타입 정의 (status enum: `active` | `cancelled` | `expired`, tier enum) `(S)`
 - [ ] `src/features/subscription/types.ts` 확장 — 토스페이먼츠 결제 관련 타입 (`TossPaymentResult`, `BillingInfo`) `(S)`
+- [ ] `src/features/template/types.ts` 확장 — `AssumptionTemplate` DB Row 타입 (Supabase gen types 반영) `(S)`
 
 #### DB & Supabase
 
 - [ ] Supabase 마이그레이션: `subscriptions` 테이블 생성 (user_id FK, tier, status, toss_billing_key, current_period_start/end) `(M)`
 - [ ] `users` 테이블에 `subscription_tier`, `monthly_analysis_count` 컬럼 활성화 `(S)`
 - [ ] `subscriptions` 테이블 RLS 정책 설정 `(S)`
+- [ ] Supabase 마이그레이션: `assumption_templates` 테이블 생성 `(M)`
+  ```sql
+  -- user_id FK, name(text), description(text), assumptions(jsonb), created_at, updated_at
+  -- RLS: 사용자는 자신의 템플릿만 CRUD 가능
+  ```
+- [ ] Supabase 마이그레이션: `analysis_results` 테이블에 `assumptions_snapshot` JSONB 컬럼 추가 `(M)`
+  ```sql
+  -- 분석 실행 시점의 CalculationAssumptions를 불변(immutable) 스냅샷으로 저장
+  -- 템플릿을 나중에 수정하거나 삭제해도 과거 분석 결과는 영향 없음
+  -- template_id FK(nullable): 어떤 템플릿을 기반으로 계산했는지 추적용
+  ```
+- [ ] `assumption_templates` 테이블 RLS 정책 설정 `(S)`
 - [ ] `supabase gen types typescript` 재실행 `(S)`
+
+### 7.2.1 가정값 템플릿 시스템 서버 전환 — `F015`
+
+> **목적**: Phase 5에서 로컬스토리지로 임시 구현한 템플릿 시스템을 Supabase DB로 전환하여 영속성과 멀티디바이스 접근을 확보한다.
+
+#### API / Server Action
+
+- [ ] `src/features/template/actions.ts` 재작성 — Server Actions: Supabase 기반 `createTemplate`, `updateTemplate`, `deleteTemplate`, `listTemplates` `(M)`
+- [ ] `src/features/analysis/actions.ts` 수정 — 분석 실행 시 `assumptions_snapshot` 저장 로직 추가 `(M)`
+  > `calculateAnalysis(input)` 호출 후 `assumptions` 값을 `analysis_results.assumptions_snapshot`에 함께 저장
+
+#### 비즈니스 로직 단위 테스트 (Vitest)
+
+- [ ] 스냅샷 불변성 테스트: 템플릿 삭제 후 과거 분석 결과의 `assumptions_snapshot` 값이 보존되는지 확인 `(M)`
+- [ ] 템플릿 CRUD 테스트 (Supabase mock 또는 로컬 Supabase) `(M)`
+
+#### 통합 테스트 (Playwright MCP)
+
+- [ ] 정상 케이스: 템플릿 저장 -> 새 분석 -> 템플릿 불러오기 -> 분석 실행 -> DB 스냅샷 저장 확인 `(M)`
+- [ ] 정상 케이스: 템플릿 수정 후 과거 분석 결과를 조회해도 수정 전 가정값이 표시됨 확인 `(M)`
 
 ### 7.3 결제 시스템 — `F011`
 

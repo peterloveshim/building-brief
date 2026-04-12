@@ -91,6 +91,8 @@ export type TaxDetails = {
   property_tax: number;
   rental_income_tax: number;
   transfer_tax: number;
+  acquisition_tax: number; // 취득세 + 지방세 (취득 4.0% + 교육세 0.4% + 농특세 0.2%)
+  brokerage_fee: number; // 중개수수료 (상한 0.9%)
   total_tax: number;
 };
 
@@ -213,4 +215,61 @@ export type PublicApiError = {
   api: string;
   message: string;
   code?: string;
+};
+
+// ═══════════════════════════════════════════════════════════
+// Phase 3: 수익률 계산 엔진 타입
+// ═══════════════════════════════════════════════════════════
+
+// ── 계산 가정값 (생략 시 법정 기본값 자동 적용) ────────────
+// 중개사가 자신의 분석 스타일에 맞게 기본값을 override할 수 있음
+// 모든 필드는 optional — 미입력 시 calculation-engine.md 기준 기본값 사용
+export type CalculationAssumptions = {
+  // 운영 가정
+  opexRatio?: number; // 운영비율 (기본 0.25 = 25%)
+  vacancyRate?: number; // 시장 공실률 추가 (기본 0)
+  depositConversionRate?: number; // 보증금 전환율 (기본 0.055 = 연 5.5%)
+  annualCapexAmount?: number; // 연간 자본적 지출 CapEx (기본 0)
+
+  // 취득·매각 비용
+  acquisitionTaxRate?: number; // 취득세 합산율 (기본 0.046 = 4.6%)
+  brokerageFeeRate?: number; // 매입 중개수수료율 (기본 0.009 = 0.9%)
+  saleBrokerageFeeRate?: number; // 매각 중개수수료율 (기본 0.009 = 0.9%)
+  loanSetupCostRate?: number; // 대출 부대비용율 (기본 0)
+  prepaymentPenaltyRate?: number; // 중도상환수수료율 (기본 0)
+
+  // 세금 가정
+  ownerType?: "individual" | "corporation"; // 법인/개인 (기본 'individual')
+  isRegistered?: boolean; // 임대사업자 등록 여부 (기본 false)
+  aggregationType?: "separate" | "comprehensive"; // 종부세 합산유형 (기본 'separate')
+  commercialExpenseRatio?: number; // 상업용 임대소득 경비율 (기본 0.40)
+  otherAnnualIncome?: number; // 임대외 타소득 (기본 0, 한계세율 반영용)
+
+  // 수익률 판단 기준
+  discountRate?: number; // NPV 할인율 (기본 0.065 = 6.5%)
+  hurdleRate?: number; // 요구수익률, IRR 비교 기준 (기본 없음)
+};
+
+// ── 계산 엔진 입력 ─────────────────────────────────────────
+export type CalculationInput = {
+  property: Property;
+  leaseUnits: LeaseUnit[];
+  financing: FinancingCondition | undefined;
+  saleAssumption: SaleAssumption;
+  assumptions?: CalculationAssumptions; // 생략 시 법정 기본값 전체 적용
+};
+
+// ── 계산 엔진 출력 ─────────────────────────────────────────
+// irr: 수렴 실패 시 -1
+// dscr: 대출 없는 경우(loan_amount=0) -1
+export type CalculationOutput = {
+  cap_rate: number;
+  cash_on_cash_return: number;
+  irr: number;
+  npv: number;
+  monthly_cash_flow: number;
+  dscr: number;
+  annual_cash_flows: CashFlow[];
+  tax_details: TaxDetails;
+  acquisition_cost: number; // 취득 부대비용 합계 (취득세 + 중개수수료), IRR 초기 투자에 반영됨
 };
