@@ -26,7 +26,7 @@ export default async function PropertiesPage() {
       {/* 페이지 헤더 */}
       <div className="mb-6 flex items-center justify-between">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-(--color-muted)">
+          <p className="text-xs font-semibold uppercase tracking-wider text-(--color-muted)">
             Portfolio
           </p>
           <h1 className="mt-1 text-2xl font-bold text-(--color-foreground)">

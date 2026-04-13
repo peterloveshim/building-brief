@@ -61,7 +61,7 @@ export function StepIndicator({ currentStep }: StepIndicatorProps) {
               </div>
               <span
                 className={[
-                  "hidden md:block text-[10px] font-medium uppercase tracking-wide",
+                  "hidden md:block text-xs font-medium uppercase tracking-wide",
                   isActive
                     ? "text-(--color-foreground)"
                     : "text-(--color-muted)",

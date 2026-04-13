@@ -49,7 +49,7 @@ function SummarySection({ label, items }: SummarySectionProps) {
   return (
     <div className="flex items-start gap-2 border-r border-(--color-border) pr-4 last:border-r-0 last:pr-0">
       {/* 스텝 레이블 */}
-      <span className="mt-px shrink-0 text-[10px] font-semibold uppercase tracking-wider text-(--color-muted-light)">
+      <span className="mt-px shrink-0 text-xs font-semibold uppercase tracking-wider text-(--color-muted-light)">
         {label}
       </span>
       {/* 값 목록 */}

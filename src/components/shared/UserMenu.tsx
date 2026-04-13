@@ -36,7 +36,7 @@ export function UserMenu({ email }: UserMenuProps) {
         aria-expanded={open}
       >
         {/* 아바타 */}
-        <div className="flex h-8 w-8 items-center justify-center bg-(--color-surface-alt) text-[11px] font-semibold text-(--color-foreground)">
+        <div className="flex h-8 w-8 items-center justify-center bg-(--color-surface-alt) text-xs font-semibold text-(--color-foreground)">
           {initials}
         </div>
 

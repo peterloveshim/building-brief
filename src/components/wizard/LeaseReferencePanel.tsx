@@ -48,7 +48,7 @@ export function LeaseReferencePanel({
       {/* 요약 */}
       <div className="mb-3 grid grid-cols-2 gap-3 border-b border-(--color-border) pb-3">
         <div>
-          <p className="text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+          <p className="text-xs font-medium uppercase tracking-wide text-(--color-muted)">
             평균 월세/㎡
           </p>
           <p className="text-base font-semibold tabular-nums text-(--color-foreground)">
@@ -56,7 +56,7 @@ export function LeaseReferencePanel({
           </p>
         </div>
         <div>
-          <p className="text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+          <p className="text-xs font-medium uppercase tracking-wide text-(--color-muted)">
             평균 보증금
           </p>
           <p className="text-base font-semibold tabular-nums text-(--color-foreground)">
@@ -67,7 +67,7 @@ export function LeaseReferencePanel({
 
       {/* 목록 */}
       <div className="space-y-1">
-        <p className="mb-1 text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+        <p className="mb-1 text-xs font-medium uppercase tracking-wide text-(--color-muted)">
           최근 {leaseTransactions.slice(0, 5).length}건
         </p>
         {leaseTransactions.slice(0, 5).map((t, i) => (

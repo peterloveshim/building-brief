@@ -37,22 +37,22 @@ export function TemplateList() {
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
               {template.data.opexRatio !== undefined && (
-                <span className="border border-(--color-border) px-2 py-0.5 text-[10px] text-(--color-muted)">
+                <span className="border border-(--color-border) px-2 py-0.5 text-xs text-(--color-muted)">
                   OPEX {(template.data.opexRatio * 100).toFixed(0)}%
                 </span>
               )}
               {template.data.vacancyRate !== undefined && (
-                <span className="border border-(--color-border) px-2 py-0.5 text-[10px] text-(--color-muted)">
+                <span className="border border-(--color-border) px-2 py-0.5 text-xs text-(--color-muted)">
                   공실 {(template.data.vacancyRate * 100).toFixed(0)}%
                 </span>
               )}
               {template.data.discountRate !== undefined && (
-                <span className="border border-(--color-border) px-2 py-0.5 text-[10px] text-(--color-muted)">
+                <span className="border border-(--color-border) px-2 py-0.5 text-xs text-(--color-muted)">
                   할인율 {(template.data.discountRate * 100).toFixed(1)}%
                 </span>
               )}
               {template.data.ownerType && (
-                <span className="border border-(--color-border) px-2 py-0.5 text-[10px] text-(--color-muted)">
+                <span className="border border-(--color-border) px-2 py-0.5 text-xs text-(--color-muted)">
                   {template.data.ownerType === "corporation" ? "법인" : "개인"}
                 </span>
               )}

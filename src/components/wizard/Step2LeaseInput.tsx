@@ -315,7 +315,7 @@ export function Step2LeaseInput({
           <section className="border border-(--color-border) bg-white p-4">
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               <div>
-                <p className="text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+                <p className="text-xs font-medium uppercase tracking-wide text-(--color-muted)">
                   임대 호실
                 </p>
                 <p className="text-xl font-semibold tabular-nums text-(--color-foreground)">
@@ -326,7 +326,7 @@ export function Step2LeaseInput({
                 </p>
               </div>
               <div>
-                <p className="text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+                <p className="text-xs font-medium uppercase tracking-wide text-(--color-muted)">
                   총 면적
                 </p>
                 <p className="text-xl font-semibold tabular-nums text-(--color-foreground)">
@@ -334,7 +334,7 @@ export function Step2LeaseInput({
                 </p>
               </div>
               <div>
-                <p className="text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+                <p className="text-xs font-medium uppercase tracking-wide text-(--color-muted)">
                   월 임대 합계
                 </p>
                 <p className="text-xl font-semibold tabular-nums text-(--color-foreground)">
@@ -342,7 +342,7 @@ export function Step2LeaseInput({
                 </p>
               </div>
               <div>
-                <p className="text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+                <p className="text-xs font-medium uppercase tracking-wide text-(--color-muted)">
                   보증금 합계
                 </p>
                 <p className="text-xl font-semibold tabular-nums text-(--color-foreground)">

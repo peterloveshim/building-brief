@@ -30,7 +30,7 @@ function TaxRow({ label, value, sublabel, isTotal = false }: TaxRowProps) {
           {label}
         </span>
         {sublabel && (
-          <span className="ml-2 text-[10px] text-(--color-muted-light)">
+          <span className="ml-2 text-xs text-(--color-muted-light)">
             {sublabel}
           </span>
         )}
@@ -79,7 +79,7 @@ export function TaxBreakdown({ taxDetails }: TaxBreakdownProps) {
       <div className="divide-y divide-(--color-border)">
         {/* 취득 비용 섹션 */}
         <div className="px-6 py-4">
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-(--color-muted)">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-(--color-muted)">
             취득 비용 (1회)
           </p>
           <TaxRow
@@ -96,7 +96,7 @@ export function TaxBreakdown({ taxDetails }: TaxBreakdownProps) {
 
         {/* 보유 비용 섹션 */}
         <div className="px-6 py-4">
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-(--color-muted)">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-(--color-muted)">
             보유 비용 (연간)
           </p>
           <TaxRow
@@ -113,7 +113,7 @@ export function TaxBreakdown({ taxDetails }: TaxBreakdownProps) {
 
         {/* 매각 비용 섹션 */}
         <div className="px-6 py-4">
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-(--color-muted)">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-(--color-muted)">
             매각 비용 (1회)
           </p>
           <TaxRow

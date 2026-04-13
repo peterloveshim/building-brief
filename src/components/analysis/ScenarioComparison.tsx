@@ -36,7 +36,7 @@ function ChangeIndicator({
 
   return (
     <span
-      className={`inline-flex items-center gap-0.5 text-[10px] font-medium tabular-nums ${
+      className={`inline-flex items-center gap-0.5 text-xs font-medium tabular-nums ${
         isUp ? "text-(--color-positive)" : "text-(--color-negative)"
       }`}
     >
@@ -113,7 +113,7 @@ export function ScenarioComparison({ scenarios }: ScenarioComparisonProps) {
               </h3>
               {isBase && (
                 <span
-                  className={`px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${style.badge}`}
+                  className={`px-2 py-0.5 text-xs font-semibold uppercase tracking-wider ${style.badge}`}
                 >
                   기준
                 </span>
@@ -124,7 +124,7 @@ export function ScenarioComparison({ scenarios }: ScenarioComparisonProps) {
             <div className="flex-1 p-4">
               {/* Hero: IRR */}
               <div className="mb-4">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-(--color-muted)">
+                <p className="text-xs font-semibold uppercase tracking-wider text-(--color-muted)">
                   IRR (내부수익률)
                 </p>
                 <p

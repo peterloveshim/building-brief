@@ -11,7 +11,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm border border-(--color-border) bg-white p-8">
         {/* 헤더 */}
         <div className="mb-6">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-(--color-muted)">
+          <p className="text-xs font-semibold uppercase tracking-wider text-(--color-muted)">
             Building Brief
           </p>
           <h1 className="mt-1 text-2xl font-bold text-(--color-foreground)">

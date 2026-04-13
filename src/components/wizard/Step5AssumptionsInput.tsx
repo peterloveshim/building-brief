@@ -28,7 +28,7 @@ function FieldRow({ label, legalDefault, children }: FieldRowProps) {
           {label}
         </span>
         {legalDefault && (
-          <span className="ml-2 text-[10px] text-(--color-muted)">
+          <span className="ml-2 text-xs text-(--color-muted)">
             [법정: {legalDefault}]
           </span>
         )}
@@ -330,7 +330,7 @@ export function Step5AssumptionsInput({
                 <span className="text-sm font-medium text-(--color-foreground)">
                   {values.ownerType === "corporation" ? "법인" : "개인"}
                 </span>
-                <span className="border border-(--color-border) bg-(--color-surface) px-2 py-0.5 text-[10px] text-(--color-muted)">
+                <span className="border border-(--color-border) bg-(--color-surface) px-2 py-0.5 text-xs text-(--color-muted)">
                   Step 0에서 선택됨
                 </span>
               </div>

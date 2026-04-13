@@ -393,7 +393,7 @@ export function Step3FinancingInput({
           <div className="sticky top-6 space-y-4">
             {/* DSCR 카드 */}
             <div className="border border-(--color-border) bg-white p-4">
-              <p className="mb-1 text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+              <p className="mb-1 text-xs font-medium uppercase tracking-wide text-(--color-muted)">
                 DSCR (부채상환능력지수)
               </p>
               {dscr !== null ? (
@@ -411,17 +411,17 @@ export function Step3FinancingInput({
                   </p>
                   <div className="mt-2">
                     {dscrVariant === "positive" && (
-                      <span className="bg-(--color-positive-bg) px-2 py-0.5 text-[10px] font-semibold text-(--color-positive)">
+                      <span className="bg-(--color-positive-bg) px-2 py-0.5 text-xs font-semibold text-(--color-positive)">
                         양호 (1.2 이상)
                       </span>
                     )}
                     {dscrVariant === "warning" && (
-                      <span className="bg-(--color-warning-bg) px-2 py-0.5 text-[10px] font-semibold text-(--color-warning)">
+                      <span className="bg-(--color-warning-bg) px-2 py-0.5 text-xs font-semibold text-(--color-warning)">
                         주의 (1.0~1.2)
                       </span>
                     )}
                     {dscrVariant === "negative" && (
-                      <span className="bg-(--color-negative-bg) px-2 py-0.5 text-[10px] font-semibold text-(--color-negative)">
+                      <span className="bg-(--color-negative-bg) px-2 py-0.5 text-xs font-semibold text-(--color-negative)">
                         위험 (1.0 미만)
                       </span>
                     )}

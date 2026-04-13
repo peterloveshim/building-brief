@@ -274,7 +274,7 @@ export function Step4SaleInput({
         {/* 우측: 예상 매각가 미리보기 */}
         <div className="lg:col-span-1">
           <div className="sticky top-6 border border-(--color-border) bg-white p-4">
-            <p className="mb-3 text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+            <p className="mb-3 text-xs font-medium uppercase tracking-wide text-(--color-muted)">
               예상 매각가 미리보기
             </p>
 

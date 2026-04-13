@@ -60,7 +60,7 @@ export function ScenarioSliders({ values, onChange }: ScenarioSlidersProps) {
             className="w-full"
             aria-label="금리 변동폭"
           />
-          <div className="mt-1 flex justify-between text-[10px] text-(--color-muted)">
+          <div className="mt-1 flex justify-between text-xs text-(--color-muted)">
             <span>0%p</span>
             <span className="text-(--color-negative)">
               비관: +{pct(values.interestRateDelta)} / 낙관: -
@@ -89,7 +89,7 @@ export function ScenarioSliders({ values, onChange }: ScenarioSlidersProps) {
             className="w-full"
             aria-label="공실률 추가"
           />
-          <div className="mt-1 flex justify-between text-[10px] text-(--color-muted)">
+          <div className="mt-1 flex justify-between text-xs text-(--color-muted)">
             <span>0%</span>
             <span>+20%</span>
           </div>
@@ -114,7 +114,7 @@ export function ScenarioSliders({ values, onChange }: ScenarioSlidersProps) {
             className="w-full"
             aria-label="임대료 변동폭"
           />
-          <div className="mt-1 flex justify-between text-[10px] text-(--color-muted)">
+          <div className="mt-1 flex justify-between text-xs text-(--color-muted)">
             <span>0%</span>
             <span className="text-(--color-negative)">
               비관: -{pctPlain(values.rentDelta)} / 낙관: +

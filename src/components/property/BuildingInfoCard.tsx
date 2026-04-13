@@ -72,7 +72,7 @@ function EditableMetricRow({
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <p className="mb-1 mt-4 text-[10px] font-semibold uppercase tracking-wider text-(--color-muted) first:mt-0">
+    <p className="mb-1 mt-4 text-xs font-semibold uppercase tracking-wider text-(--color-muted) first:mt-0">
       {children}
     </p>
   );

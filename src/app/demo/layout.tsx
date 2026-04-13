@@ -15,7 +15,7 @@ export default function DemoLayout({
           >
             Building Brief
           </Link>
-          <span className="rounded-none border border-(--color-border) bg-(--color-surface) px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-(--color-muted)">
+          <span className="rounded-none border border-(--color-border) bg-(--color-surface) px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-(--color-muted)">
             Demo
           </span>
         </div>

@@ -73,7 +73,7 @@ export function AssumptionTemplateSelector({
                 }}
               >
                 {template.name}
-                <span className="ml-2 text-[10px] text-(--color-muted)">
+                <span className="ml-2 text-xs text-(--color-muted)">
                   {new Date(template.createdAt).toLocaleDateString("ko-KR")}
                 </span>
               </button>

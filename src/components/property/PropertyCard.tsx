@@ -174,7 +174,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
           {property.analysis ? (
             <div className="grid grid-cols-3 gap-3 border-t border-(--color-border) pt-3">
               <div>
-                <p className="text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+                <p className="text-xs font-medium uppercase tracking-wide text-(--color-muted)">
                   Cap Rate
                 </p>
                 <p className="text-sm font-semibold tabular-nums text-(--color-foreground)">
@@ -182,7 +182,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
                 </p>
               </div>
               <div>
-                <p className="text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+                <p className="text-xs font-medium uppercase tracking-wide text-(--color-muted)">
                   IRR
                 </p>
                 <p
@@ -192,7 +192,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
                 </p>
               </div>
               <div>
-                <p className="text-[10px] font-medium uppercase tracking-wide text-(--color-muted)">
+                <p className="text-xs font-medium uppercase tracking-wide text-(--color-muted)">
                   CoC
                 </p>
                 <p
@@ -214,7 +214,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
               {property.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="border border-(--color-border) px-1.5 py-0.5 text-[10px] text-(--color-muted)"
+                  className="border border-(--color-border) px-1.5 py-0.5 text-xs text-(--color-muted)"
                 >
                   {tag}
                 </span>

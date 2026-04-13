@@ -21,7 +21,7 @@ function TrendBadge({ value, direction }: TrendBadgeProps) {
   const isUp = direction === "up";
   return (
     <span
-      className={`inline-flex items-center gap-0.5 text-[10px] font-semibold tabular-nums ${
+      className={`inline-flex items-center gap-0.5 text-xs font-semibold tabular-nums ${
         isUp ? "text-(--color-positive)" : "text-(--color-negative)"
       }`}
     >
@@ -277,7 +277,7 @@ export default async function LandingPage() {
                 key={label}
                 className="flex flex-col gap-1 px-6 py-2 first:pl-0 last:border-r-0"
               >
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-(--color-muted)">
+                <span className="text-xs font-semibold uppercase tracking-wider text-(--color-muted)">
                   {label}
                 </span>
                 <span className="text-xl font-semibold tabular-nums text-(--color-foreground)">
@@ -293,7 +293,7 @@ export default async function LandingPage() {
       {/* ── Features ── */}
       <section className="border-b border-(--color-border) px-6 py-20">
         <div className="mx-auto max-w-screen-2xl">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-(--color-muted)">
+          <p className="text-xs font-semibold uppercase tracking-wider text-(--color-muted)">
             Features
           </p>
           <h2 className="mt-2 text-2xl font-bold text-(--color-foreground)">
@@ -321,7 +321,7 @@ export default async function LandingPage() {
       {/* ── Workflow ── */}
       <section className="border-b border-(--color-border) px-6 py-20">
         <div className="mx-auto max-w-screen-2xl">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-(--color-muted)">
+          <p className="text-xs font-semibold uppercase tracking-wider text-(--color-muted)">
             How It Works
           </p>
           <h2 className="mt-2 text-2xl font-bold text-(--color-foreground)">
