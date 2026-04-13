@@ -31,6 +31,12 @@ export async function Header() {
             >
               매물
             </Link>
+            <Link
+              href="/templates"
+              className="border-l border-(--color-border) px-5 py-2 text-sm font-medium text-(--color-foreground) hover:bg-(--color-surface-alt)"
+            >
+              템플릿
+            </Link>
           </nav>
         ) : (
           // 비로그인: 가운데 영역 비움 (그리드 자리 유지)

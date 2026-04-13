@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpIcon, ArrowDownIcon, Check } from "lucide-react";
 import { Header } from "@/components/shared/Header";
+import { BuildingIllustration } from "@/components/shared/BuildingIllustration";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata = {
@@ -221,39 +222,47 @@ export default async function LandingPage() {
       {/* ── Hero ── */}
       <section className="border-b border-(--color-border) px-6 py-16">
         <div className="mx-auto max-w-screen-2xl">
-          <div>
-            <h1 className="mt-3 max-w-2xl text-4xl font-bold leading-tight tracking-tight text-(--color-foreground)">
-              건물 수익성 분석을
-              <br />더 빠르고 정확하게
-            </h1>
-            <p className="mt-4 max-w-xl text-base text-(--color-muted)">
-              다중 시나리오 비교, 파라미터 시뮬레이션, 금융 KPI 시각화로 부동산
-              투자 의사결정의 복잡성을 제거합니다.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              {user ? (
-                <Link
-                  href="/properties"
-                  className="rounded-none bg-(--color-foreground) px-6 py-3 text-sm font-medium text-white hover:opacity-90"
-                >
-                  매물 목록 보기
-                </Link>
-              ) : (
-                <>
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+            {/* 좌: 텍스트 + 버튼 */}
+            <div>
+              <h1 className="mt-3 max-w-2xl text-4xl font-bold leading-tight tracking-tight text-(--color-foreground)">
+                건물 수익성 분석을
+                <br />더 빠르고 정확하게
+              </h1>
+              <p className="mt-4 max-w-xl text-base text-(--color-muted)">
+                다중 시나리오 비교, 파라미터 시뮬레이션, 금융 KPI 시각화로
+                부동산 투자 의사결정의 복잡성을 제거합니다.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                {user ? (
                   <Link
-                    href="/signup"
+                    href="/properties"
                     className="rounded-none bg-(--color-foreground) px-6 py-3 text-sm font-medium text-white hover:opacity-90"
                   >
-                    무료 베타 참여하기
+                    매물 목록 보기
                   </Link>
-                  <Link
-                    href="/login"
-                    className="rounded-none border border-(--color-border) bg-white px-6 py-3 text-sm font-medium text-(--color-foreground) hover:bg-(--color-surface)"
-                  >
-                    로그인
-                  </Link>
-                </>
-              )}
+                ) : (
+                  <>
+                    <Link
+                      href="/signup"
+                      className="rounded-none bg-(--color-foreground) px-6 py-3 text-sm font-medium text-white hover:opacity-90"
+                    >
+                      무료 베타 참여하기
+                    </Link>
+                    <Link
+                      href="/login"
+                      className="rounded-none border border-(--color-border) bg-white px-6 py-3 text-sm font-medium text-(--color-foreground) hover:bg-(--color-surface)"
+                    >
+                      로그인
+                    </Link>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* 우: 꼬마빌딩 일러스트 */}
+            <div className="hidden justify-end lg:flex" aria-hidden="true">
+              <BuildingIllustration />
             </div>
           </div>
         </div>
