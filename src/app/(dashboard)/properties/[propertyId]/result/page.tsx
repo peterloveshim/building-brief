@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { SummaryCards } from "@/components/analysis/SummaryCards";
 import { CashFlowTable } from "@/components/analysis/CashFlowTable";
@@ -6,6 +7,7 @@ import { TaxBreakdown } from "@/components/analysis/TaxBreakdown";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { getAnalysisResult } from "@/components/analysis/actions";
 import { getNextWizardStep } from "@/components/property/actions";
+import { PDFDownloadButton } from "@/components/pdf/PDFDownloadButton";
 
 type Props = {
   params: Promise<{ propertyId: string }>;
@@ -34,16 +36,20 @@ export default async function ResultPage({ params }: Props) {
           <h2 className="text-lg font-semibold text-(--color-foreground)">
             핵심 지표
           </h2>
-          <p className="text-xs text-(--color-muted)">
-            분석 시각:{" "}
-            {new Date(analysisResult.calculated_at).toLocaleString("ko-KR", {
-              year: "numeric",
-              month: "2-digit",
-              day: "2-digit",
-              hour: "2-digit",
-              minute: "2-digit",
-            })}
-          </p>
+          <div className="flex items-center gap-3">
+            <p className="text-xs text-(--color-muted)">
+              분석 시각:{" "}
+              {new Date(analysisResult.calculated_at).toLocaleString("ko-KR", {
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </p>
+
+            <PDFDownloadButton propertyId={propertyId} />
+          </div>
         </div>
         <SummaryCards result={analysisResult} />
       </section>
