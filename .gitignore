@@ -47,6 +47,12 @@ next-env.d.ts
 .mcp.json
 .claude/
 
+# Playwright MCP
+.playwright-mcp/
+
+# 스크린샷 (로컬 테스트용)
+*.png
+
 # Shrimp Task Manager
 shrimp_data/
 certificates
