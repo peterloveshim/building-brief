@@ -100,7 +100,8 @@ export function Step5AssumptionsInput({
   initialData,
 }: Step5AssumptionsInputProps) {
   const router = useRouter();
-  const { setStep5Data, setSaving, isSaving } = useWizardStore();
+  const { step0Data, step1Data, step3Data, setStep5Data, setSaving, isSaving } =
+    useWizardStore();
   const { saveTemplate } = useAssumptionTemplateStore();
   const [templateName, setTemplateName] = useState("");
   const [showSaveTemplate, setShowSaveTemplate] = useState(false);
@@ -122,6 +123,31 @@ export function Step5AssumptionsInput({
   useEffect(() => {
     if (initialData) setStep5Data(initialData);
   }, [initialData, setStep5Data]);
+
+  // Step0에서 선택한 소유자 유형을 values에 동기화
+  useEffect(() => {
+    if (step0Data?.owner_type) {
+      setValues((prev) => ({ ...prev, ownerType: step0Data.owner_type }));
+    }
+  }, [step0Data?.owner_type]);
+
+  // 법인 선택 시 연간 이자·감가상각 자동채움 (미입력 상태일 때만)
+  useEffect(() => {
+    if (step0Data?.owner_type !== "corporation") return;
+    const ratio = values.buildingPortionRatio ?? 0.6;
+    setValues((prev) => ({
+      ...prev,
+      corporateAnnualInterest:
+        prev.corporateAnnualInterest === undefined && step3Data
+          ? Math.round(step3Data.loan_amount * step3Data.interest_rate)
+          : prev.corporateAnnualInterest,
+      corporateAnnualDepreciation:
+        prev.corporateAnnualDepreciation === undefined && step1Data
+          ? Math.round((step1Data.purchase_price * ratio) / 40)
+          : prev.corporateAnnualDepreciation,
+    }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step0Data?.owner_type, step1Data, step3Data]);
 
   // 분석 실행
   const handleRunAnalysis = async () => {
@@ -300,21 +326,13 @@ export function Step5AssumptionsInput({
               세금 가정
             </h2>
             <FieldRow label="소유자 유형">
-              <div className="flex gap-3">
-                {(["individual", "corporation"] as const).map((type) => (
-                  <label
-                    key={type}
-                    className="flex cursor-pointer items-center gap-1.5 text-sm"
-                  >
-                    <input
-                      type="radio"
-                      checked={values.ownerType === type}
-                      onChange={() => setField("ownerType", type)}
-                      className="border-(--color-border)"
-                    />
-                    {type === "individual" ? "개인" : "법인"}
-                  </label>
-                ))}
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-medium text-(--color-foreground)">
+                  {values.ownerType === "corporation" ? "법인" : "개인"}
+                </span>
+                <span className="border border-(--color-border) bg-(--color-surface) px-2 py-0.5 text-[10px] text-(--color-muted)">
+                  Step 0에서 선택됨
+                </span>
               </div>
             </FieldRow>
             <FieldRow label="임대사업자 등록">
@@ -361,6 +379,139 @@ export function Step5AssumptionsInput({
               />
             </FieldRow>
           </section>
+
+          {/* 법인 세금 세부 가정 — 법인 선택 시에만 표시 */}
+          {values.ownerType === "corporation" && (
+            <section className="border border-(--color-border) bg-white p-6">
+              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-(--color-muted)">
+                법인 세금 세부 가정
+              </h2>
+
+              {/* 연간 대출이자 */}
+              <div className="border-b border-(--color-border) py-3">
+                <FieldRow label="연간 대출이자">
+                  <KrwInput
+                    label="연간 대출이자"
+                    value={values.corporateAnnualInterest ?? 0}
+                    onChange={(v) => setField("corporateAnnualInterest", v)}
+                  />
+                </FieldRow>
+                <p className="mt-1 text-xs text-(--color-muted)">
+                  첫해 기준 근사치입니다. 원리금균등상환 시 이자는 매년
+                  감소합니다.
+                </p>
+              </div>
+
+              {/* 연간 감가상각비 */}
+              <div className="border-b border-(--color-border) py-3">
+                <FieldRow label="연간 감가상각비">
+                  <KrwInput
+                    label="연간 감가상각비"
+                    value={values.corporateAnnualDepreciation ?? 0}
+                    onChange={(v) => setField("corporateAnnualDepreciation", v)}
+                  />
+                </FieldRow>
+                <p className="mt-1 text-xs text-(--color-muted)">
+                  건물분 정액법 40년 기준 자동계산 (건물비율{" "}
+                  {((values.buildingPortionRatio ?? 0.6) * 100).toFixed(0)}%
+                  적용). 실제 세무상 감가상각액과 다를 수 있습니다.
+                </p>
+              </div>
+
+              {/* 법인 연간 유지비 */}
+              <div className="border-b border-(--color-border) py-3">
+                <FieldRow label="법인 연간 유지비" legalDefault="0원">
+                  <KrwInput
+                    label="법인 연간 유지비"
+                    value={values.corporateMaintCost ?? 0}
+                    onChange={(v) => setField("corporateMaintCost", v)}
+                  />
+                </FieldRow>
+                <p className="mt-1 text-xs text-(--color-muted)">
+                  장부기장료·세무신고비 등 법인 운영 고정비 (통상
+                  200~400만원/년).
+                </p>
+              </div>
+
+              {/* 비사업용 토지 해당 여부 */}
+              <div className="border-b border-(--color-border) py-3">
+                <FieldRow label="비사업용 토지 해당 여부">
+                  <label className="flex cursor-pointer items-center gap-1.5 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={values.isNonBusinessLand ?? false}
+                      onChange={(e) =>
+                        setField("isNonBusinessLand", e.target.checked)
+                      }
+                      className="border-(--color-border)"
+                    />
+                    해당
+                  </label>
+                </FieldRow>
+                <p className="mt-1 text-xs text-(--color-muted)">
+                  나대지 기간, 부수토지 범위 초과, 업무무관 자산으로 판정 시
+                  체크하세요. 양도차익의 10%가 추가 과세됩니다 (법인세법
+                  §55의2).
+                </p>
+              </div>
+
+              {/* 일반과세 사업자 등록 */}
+              <div
+                className="py-3"
+                style={{
+                  borderBottom: values.isVATRegistered ? undefined : "none",
+                }}
+              >
+                <FieldRow label="일반과세 사업자 등록 (부가세 환급)">
+                  <label className="flex cursor-pointer items-center gap-1.5 text-sm">
+                    <input
+                      type="checkbox"
+                      checked={values.isVATRegistered ?? false}
+                      onChange={(e) =>
+                        setField("isVATRegistered", e.target.checked)
+                      }
+                      className="border-(--color-border)"
+                    />
+                    등록
+                  </label>
+                </FieldRow>
+                <p className="mt-1 text-xs text-(--color-muted)">
+                  법인 명의로 사업자 등록 후 매입부가세를 환급받는 경우
+                  선택하세요. 환급액은 취득 시 초기 실투자금에서 차감됩니다.
+                </p>
+              </div>
+
+              {/* 건물 비율 — 일반과세 선택 시에만 표시 */}
+              {values.isVATRegistered && (
+                <div className="py-3">
+                  <FieldRow label="건물 비율" legalDefault="60%">
+                    <PctInput
+                      label="건물 비율"
+                      value={values.buildingPortionRatio}
+                      onChange={(v) => setField("buildingPortionRatio", v)}
+                      step={1}
+                      max={100}
+                    />
+                  </FieldRow>
+                  <p className="mt-1 text-xs text-(--color-muted)">
+                    토지·건물 가치 분류 비율. 등기부등본 또는 감정평가서 기준.
+                    미확인 시 60% 적용.
+                  </p>
+                </div>
+              )}
+
+              {/* 세무사 검토 권고 배너 */}
+              <div className="mt-4 border border-(--color-warning) bg-(--color-warning-bg) px-4 py-3 text-xs text-(--color-warning) leading-relaxed">
+                ⚠ 법인 세금 항목(감가상각, 이자비용, 비사업용 토지 판정 등)은
+                법인의 사업 목적·설립경과기간·주주구성·실제 장부에 따라 결과가
+                달라집니다. 본 분석은 입력값 기반 추정치이며,{" "}
+                <strong>
+                  최종 세무신고 전 반드시 공인회계사·세무사와 검토하시기
+                  바랍니다.
+                </strong>
+              </div>
+            </section>
+          )}
 
           {/* 수익률 판단 */}
           <section className="border border-(--color-border) bg-white p-6">

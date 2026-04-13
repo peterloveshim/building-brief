@@ -38,6 +38,7 @@ export type Property = {
   official_land_price: number;
   is_favorite: boolean;
   tags: string[];
+  owner_type: "individual" | "corporation"; // 소유자 유형 (기본 'individual')
   created_at: string;
   updated_at: string;
 };
@@ -130,6 +131,23 @@ export type ScenarioParams = {
   interest_rate_delta: number;
   vacancy_rate_delta: number;
   rent_delta: number;
+};
+
+export type ScenarioResult = {
+  type: ScenarioType;
+  label: string;
+  params: ScenarioParams;
+  output: CalculationOutput;
+};
+
+// ── PDF 보고서 데이터 타입 ─────────────────────────────────
+export type PDFReportData = {
+  property: Property;
+  leaseUnits: LeaseUnit[];
+  financing?: FinancingCondition;
+  saleAssumption: SaleAssumption;
+  analysisOutput: CalculationOutput;
+  userProfile?: { name: string; contact: string; logoUrl?: string };
 };
 
 // ═══════════════════════════════════════════════════════════
@@ -248,6 +266,14 @@ export type CalculationAssumptions = {
   aggregationType?: "separate" | "comprehensive"; // 종부세 합산유형 (기본 'separate')
   commercialExpenseRatio?: number; // 상업용 임대소득 경비율 (기본 0.40)
   otherAnnualIncome?: number; // 임대외 타소득 (기본 0, 한계세율 반영용)
+
+  // 법인 전용 가정값 (ownerType === 'corporation'일 때만 사용)
+  corporateAnnualInterest?: number; // 연간 대출이자 (미입력 시 대출금액×연이율 자동계산)
+  corporateAnnualDepreciation?: number; // 연간 감가상각비 (미입력 시 매수가×건물비율÷40 자동계산)
+  corporateMaintCost?: number; // 법인 연간 유지비 — 장부기장료·세무신고비 등 (기본 0)
+  isNonBusinessLand?: boolean; // 비사업용 토지 해당 여부 — 양도차익 10% 추가과세 (기본 false)
+  isVATRegistered?: boolean; // 일반과세 사업자 등록 — 건물분 매입부가세 환급 (기본 false)
+  buildingPortionRatio?: number; // 건물 비율 — VAT·감가상각 계산용 (기본 0.6)
 
   // 수익률 판단 기준
   discountRate?: number; // NPV 할인율 (기본 0.065 = 6.5%)

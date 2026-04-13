@@ -55,6 +55,7 @@ export type Database = {
           official_land_price: number | null;
           is_favorite: boolean;
           tags: string[];
+          owner_type: string;
           created_at: string;
           updated_at: string;
         };
@@ -76,6 +77,7 @@ export type Database = {
           official_land_price?: number | null;
           is_favorite?: boolean;
           tags?: string[];
+          owner_type?: string;
           created_at?: string;
           updated_at?: string;
         };
@@ -97,6 +99,7 @@ export type Database = {
           official_land_price?: number | null;
           is_favorite?: boolean;
           tags?: string[];
+          owner_type?: string;
           created_at?: string;
           updated_at?: string;
         };

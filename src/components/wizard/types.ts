@@ -5,7 +5,12 @@ import type {
 } from "@/types";
 
 // ── 위저드 단계 ────────────────────────────────────────────
-export type WizardStep = 1 | 2 | 3 | 4 | 5;
+export type WizardStep = 0 | 1 | 2 | 3 | 4 | 5;
+
+// ── Step0: 소유자 유형 선택 ────────────────────────────────
+export type Step0FormValues = {
+  owner_type: "individual" | "corporation";
+};
 
 // ── Step1: 매물 기본정보 ───────────────────────────────────
 export type Step1FormValues = {
@@ -72,6 +77,7 @@ export type AssumptionTemplate = {
 export type WizardState = {
   currentStep: WizardStep;
   propertyId: string | null;
+  step0Data: Step0FormValues | null;
   step1Data: Step1FormValues | null;
   step2Data: Step2FormValues | null;
   step3Data: Step3FormValues | null;

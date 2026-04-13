@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-// 새 분석 진입점 — 빈 매물을 미리 생성하지 않고 step1으로 바로 이동
+// 새 분석 진입점 — 소유자 유형 선택(step0)부터 시작
 export default function NewWizardPage() {
-  redirect("/wizard/new/step1");
+  redirect("/wizard/new/step0");
 }

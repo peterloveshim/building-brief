@@ -6,6 +6,7 @@ type StepInfo = {
 };
 
 const STEPS: StepInfo[] = [
+  { label: "0", sublabel: "소유자 유형" },
   { label: "1", sublabel: "매물 정보" },
   { label: "2", sublabel: "임대 현황" },
   { label: "3", sublabel: "금융 조건" },
@@ -21,7 +22,7 @@ export function StepIndicator({ currentStep }: StepIndicatorProps) {
   return (
     <div className="flex items-center gap-0">
       {STEPS.map((step, index) => {
-        const stepNumber = (index + 1) as WizardStep;
+        const stepNumber = index as WizardStep;
         const isCompleted = stepNumber < currentStep;
         const isActive = stepNumber === currentStep;
         const isLast = index === STEPS.length - 1;

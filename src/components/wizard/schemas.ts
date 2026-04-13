@@ -1,6 +1,13 @@
 import { z } from "zod";
 import type { Step5FormValues } from "./types";
 
+// ── Step0: 소유자 유형 선택 ────────────────────────────────
+export const Step0Schema = z.object({
+  owner_type: z.enum(["individual", "corporation"] as const, {
+    error: "소유자 유형을 선택하세요",
+  }),
+});
+
 // ── Step1: 매물 기본정보 ───────────────────────────────────
 export const Step1Schema = z.object({
   address: z.string().min(1, "주소를 입력하세요"),
@@ -145,6 +152,13 @@ export const Step5Schema = z.object({
   aggregationType: z.enum(["separate", "comprehensive"] as const).optional(),
   commercialExpenseRatio: z.number().min(0).max(1).optional(),
   otherAnnualIncome: z.number().min(0).optional(),
+  // 법인 전용 가정값
+  corporateAnnualInterest: z.number().min(0).optional(),
+  corporateAnnualDepreciation: z.number().min(0).optional(),
+  corporateMaintCost: z.number().min(0).optional(),
+  isNonBusinessLand: z.boolean().optional(),
+  isVATRegistered: z.boolean().optional(),
+  buildingPortionRatio: z.number().min(0).max(1).optional(),
   // 수익률 판단
   discountRate: z.number().min(0).max(0.5).optional(),
   hurdleRate: z.number().min(0).max(0.5).optional(),
@@ -153,8 +167,15 @@ export const Step5Schema = z.object({
 // ── 법정 기본값 상수 ────────────────────────────────────────
 // calculation-engine.md 기준
 export const DEFAULT_ASSUMPTIONS: Required<
-  Omit<Step5FormValues, "hurdleRate">
-> & { hurdleRate?: number } = {
+  Omit<
+    Step5FormValues,
+    "hurdleRate" | "corporateAnnualInterest" | "corporateAnnualDepreciation"
+  >
+> & {
+  hurdleRate?: number;
+  corporateAnnualInterest?: number;
+  corporateAnnualDepreciation?: number;
+} = {
   opexRatio: 0.25,
   vacancyRate: 0,
   depositConversionRate: 0.055,
@@ -169,6 +190,12 @@ export const DEFAULT_ASSUMPTIONS: Required<
   aggregationType: "separate",
   commercialExpenseRatio: 0.4,
   otherAnnualIncome: 0,
+  corporateAnnualInterest: undefined,
+  corporateAnnualDepreciation: undefined,
+  corporateMaintCost: 0,
+  isNonBusinessLand: false,
+  isVATRegistered: false,
+  buildingPortionRatio: 0.6,
   discountRate: 0.065,
   hurdleRate: undefined,
 };

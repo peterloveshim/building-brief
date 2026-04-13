@@ -4,6 +4,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type {
   WizardStep,
+  Step0FormValues,
   Step1FormValues,
   Step2FormValues,
   Step3FormValues,
@@ -23,6 +24,7 @@ type WizardStore = {
   propertyId: string | null;
 
   // 단계별 임시 데이터
+  step0Data: Step0FormValues | null;
   step1Data: Step1FormValues | null;
   step2Data: Step2FormValues | null;
   step3Data: Step3FormValues | null;
@@ -39,6 +41,7 @@ type WizardStore = {
   // 액션
   setStep: (step: WizardStep) => void;
   setPropertyId: (id: string) => void;
+  setStep0Data: (data: Step0FormValues) => void;
   setStep1Data: (data: Step1FormValues) => void;
   setStep2Data: (data: Step2FormValues) => void;
   setStep3Data: (data: Step3FormValues) => void;
@@ -51,8 +54,9 @@ type WizardStore = {
 };
 
 const initialState = {
-  currentStep: 1 as WizardStep,
+  currentStep: 0 as WizardStep,
   propertyId: null,
+  step0Data: null,
   step1Data: null,
   step2Data: null,
   step3Data: null,
@@ -68,6 +72,7 @@ export const useWizardStore = create<WizardStore>()((set) => ({
 
   setStep: (step) => set({ currentStep: step }),
   setPropertyId: (id) => set({ propertyId: id }),
+  setStep0Data: (data) => set({ step0Data: data }),
   setStep1Data: (data) => set({ step1Data: data }),
   setStep2Data: (data) => set({ step2Data: data }),
   setStep3Data: (data) => set({ step3Data: data }),

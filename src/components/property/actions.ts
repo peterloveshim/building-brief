@@ -60,6 +60,7 @@ export async function createProperty(
       far_limit: data?.far_limit ?? null,
       bcr_limit: data?.bcr_limit ?? null,
       official_land_price: data?.official_land_price ?? null,
+      owner_type: data?.owner_type ?? "individual",
       is_favorite: false,
       tags: [],
     })

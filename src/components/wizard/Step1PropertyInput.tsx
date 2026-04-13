@@ -38,6 +38,7 @@ export function Step1PropertyInput({
 }: Step1PropertyInputProps) {
   const router = useRouter();
   const {
+    step0Data,
     setStep1Data,
     setPropertyId,
     setAutofillData,
@@ -170,8 +171,11 @@ export function Step1PropertyInput({
         setStep1Data(data);
         router.push(`/wizard/${propertyId}/step2`);
       } else {
-        // 신규: 매물을 처음 생성 (Step1 데이터 전달)
-        const result = await createProperty(data);
+        // 신규: 매물을 처음 생성 (Step0의 owner_type + Step1 데이터 전달)
+        const result = await createProperty({
+          ...data,
+          owner_type: step0Data?.owner_type ?? "individual",
+        });
         if ("error" in result) {
           alert(result.error);
           return;
@@ -192,9 +196,13 @@ export function Step1PropertyInput({
       title="매물 정보 입력"
       description="분석할 매물의 주소와 기본 정보를 입력하세요."
       onNext={handleSubmit(onSubmit)}
+      onPrev={() =>
+        router.push(
+          propertyId ? `/wizard/${propertyId}/step0` : "/wizard/new/step0",
+        )
+      }
       isNextLoading={isSaving}
       isNextDisabled={isSaving}
-      hidePrev
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         {/* 좌측: 입력 폼 */}
@@ -259,15 +267,10 @@ export function Step1PropertyInput({
 
           {/* 건물 정보 */}
           {autofillData && (
-            <section className="border border-(--color-border) bg-white p-6">
-              <h2 className="mb-4 text-base font-semibold text-(--color-foreground)">
-                건물 정보
-              </h2>
-              <BuildingInfoCard
-                data={autofillData}
-                onDataChange={handleAutofillChange}
-              />
-            </section>
+            <BuildingInfoCard
+              data={autofillData}
+              onDataChange={handleAutofillChange}
+            />
           )}
 
           {/* 주변 실거래가 */}

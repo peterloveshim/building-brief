@@ -32,6 +32,7 @@ export function WizardLayout({
   hidePrev = false,
 }: WizardLayoutProps) {
   const isLastStep = currentStep === 5;
+  const isFirstStep = currentStep === 0;
   const defaultNextLabel = isLastStep ? "분석 실행" : "다음";
   const displayNextLabel = nextLabel ?? defaultNextLabel;
 
@@ -64,6 +65,7 @@ export function WizardLayout({
             <span className="text-xs tabular-nums text-(--color-muted)">
               {currentStep} / 5
             </span>
+            {isFirstStep && <span className="hidden" aria-hidden="true" />}
           </div>
 
           <StepIndicator currentStep={currentStep} />

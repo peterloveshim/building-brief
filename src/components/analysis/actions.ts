@@ -78,6 +78,8 @@ export async function runAnalysis(
       far_limit: property.far_limit ?? 0,
       bcr_limit: property.bcr_limit ?? 0,
       official_land_price: property.official_land_price ?? 0,
+      owner_type:
+        (property.owner_type as "individual" | "corporation") ?? "individual",
     },
     leaseUnits,
     financing: financingData ?? undefined,
