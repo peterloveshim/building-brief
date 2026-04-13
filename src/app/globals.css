@@ -26,7 +26,8 @@
   --color-chart-primary: #16a34a;
   --color-chart-secondary: #0a0a0a;
   --color-chart-tertiary: #e11d48;
-  --color-chart-neutral: #d4d4d4;
+  --color-chart-neutral: #737373; /* 기준 막대·중립 요소 — 흰 배경에서 식별 가능한 회색 */
+  --color-chart-grid: #e5e5e5; /* 그리드선 전용 — 미세하게 구분되는 수준 */
   --color-chart-line-up: #16a34a;
   --color-chart-line-down: #dc2626;
   --color-chart-line-neutral: #0a0a0a;

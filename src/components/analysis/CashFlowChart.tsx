@@ -61,7 +61,7 @@ export function CashFlowChart({ cashFlows }: CashFlowChartProps) {
           <BarChart data={data} barSize={18} barGap={2}>
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="var(--color-chart-neutral)"
+              stroke="var(--color-chart-grid)"
               vertical={false}
             />
             <XAxis
@@ -104,7 +104,7 @@ export function CashFlowChart({ cashFlows }: CashFlowChartProps) {
           <LineChart data={data}>
             <CartesianGrid
               strokeDasharray="3 3"
-              stroke="var(--color-chart-neutral)"
+              stroke="var(--color-chart-grid)"
               vertical={false}
             />
             <XAxis
@@ -133,8 +133,8 @@ export function CashFlowChart({ cashFlows }: CashFlowChartProps) {
               type="monotone"
               dataKey={() => 0}
               name="기준선"
-              stroke="var(--color-chart-neutral)"
-              strokeWidth={1}
+              stroke="var(--color-muted)"
+              strokeWidth={1.5}
               strokeDasharray="4 4"
               dot={false}
               legendType="none"

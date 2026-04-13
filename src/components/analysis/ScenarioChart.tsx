@@ -87,7 +87,7 @@ export function ScenarioChart({ scenarios }: ScenarioChartProps) {
         <BarChart data={data} barGap={4} barCategoryGap="30%">
           <CartesianGrid
             strokeDasharray="3 3"
-            stroke="var(--color-chart-neutral)"
+            stroke="var(--color-chart-grid)"
             vertical={false}
           />
           <XAxis
