@@ -298,6 +298,7 @@ describe("DEFAULT_ASSUMPTIONS fallback — assumptions 미입력 시 calculateAn
       official_land_price: 500_000_000,
       is_favorite: false,
       tags: [],
+      owner_type: "individual" as const,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     },

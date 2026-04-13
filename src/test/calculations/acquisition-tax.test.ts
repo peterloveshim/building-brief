@@ -24,6 +24,50 @@ describe("calculateAcquisitionTax", () => {
   });
 });
 
+it("법인 — 임대 목적 (과밀억제권역 아님): 개인과 동일 4.6%", () => {
+  const individual = calculateAcquisitionTax(
+    3_000_000_000,
+    0.046,
+    "individual",
+  );
+  const corporation = calculateAcquisitionTax(
+    3_000_000_000,
+    0.046,
+    "corporation",
+    false,
+  );
+  expect(corporation).toBe(individual);
+  expect(corporation).toBe(138_000_000);
+});
+
+it("법인 — 과밀억제권역 일반 취득(§13 ②): 중과세율 8.6%", () => {
+  // 30억 * 8.6% = 258,000,000 (표준세율 8% + 교육세 0.4% + 농특세 0.2%)
+  const tax = calculateAcquisitionTax(
+    3_000_000_000,
+    0.046,
+    "corporation",
+    true,
+  );
+  expect(tax).toBe(258_000_000);
+});
+
+it("법인 중과 vs 일반: 중과세액이 약 1.87배", () => {
+  // 8.6% / 4.6% ≈ 1.87
+  const normal = calculateAcquisitionTax(
+    3_000_000_000,
+    0.046,
+    "corporation",
+    false,
+  );
+  const heavy = calculateAcquisitionTax(
+    3_000_000_000,
+    0.046,
+    "corporation",
+    true,
+  );
+  expect(heavy / normal).toBeCloseTo(1.87, 1);
+});
+
 // ── 중개수수료 ─────────────────────────────────────────────
 describe("calculateBrokerageFee", () => {
   it("30억 거래: 상한 0.9% = 27,000,000원", () => {

@@ -44,6 +44,7 @@ const baseProperty = {
   official_land_price: 500_000_000,
   is_favorite: false,
   tags: [],
+  owner_type: "individual" as const,
   created_at: "2024-01-01",
   updated_at: "2024-01-01",
 };

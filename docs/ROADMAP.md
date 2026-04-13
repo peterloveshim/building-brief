@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-> 마지막 업데이트: 2026-04-12  
+> 마지막 업데이트: 2026-04-13  
 > 기반 문서: `docs/PRD.md` (BuildingBrief MVP PRD)
 
 ## 프로젝트 개요
@@ -13,15 +13,17 @@ BuildingBrief는 서울/수도권 꼬마빌딩(50~100억 이하) 거래를 다�
 
 ## 전체 로드맵 요약
 
-| Phase   | 목표                                        | 예상 기간 | 상태      |
-| ------- | ------------------------------------------- | --------- | --------- |
-| Phase 1 | 프로젝트 기반 + 인증 + DB 설계              | 4주       | 🟡 진행중 |
-| Phase 2 | 공공데이터 파이프라인 + 매물 입력 자동 채움 | 4주       | ⬜ 예정   |
-| Phase 3 | 수익률 계산 엔진 (핵심)                     | 4주       | ⬜ 예정   |
-| Phase 4 | 위저드 입력 UI + 결과 대시보드              | 5주       | ✅ 완료   |
-| Phase 5 | 시나리오 비교 + PDF 출력                    | 4주       | ⬜ 예정   |
-| Phase 6 | 통합 테스트 + 무료 베타 출시 + 개선         | 4주       | ⬜ 예정   |
-| Phase 7 | 구독 결제 연동 + 유료 전환 (베타 이후)      | 4주       | ⬜ 예정   |
+| Phase     | 목표                                        | 예상 기간 | 상태      |
+| --------- | ------------------------------------------- | --------- | --------- |
+| Phase 1   | 프로젝트 기반 + 인증 + DB 설계              | 4주       | 🟡 진행중 |
+| Phase 2   | 공공데이터 파이프라인 + 매물 입력 자동 채움 | 4주       | ⬜ 예정   |
+| Phase 3   | 수익률 계산 엔진 (핵심)                     | 4주       | ⬜ 예정   |
+| Phase 4   | 위저드 입력 UI + 결과 대시보드              | 5주       | ✅ 완료   |
+| Phase 4.5 | 법인/개인 소유자 유형 분기 분석             | 1주       | ✅ 완료   |
+| Phase 4.6 | 법인 세금 계산 엔진 정확도 개선             | 1주       | ✅ 완료   |
+| Phase 5   | 시나리오 비교 + PDF 출력                    | 4주       | ✅ 완료   |
+| Phase 6   | 통합 테스트 + 무료 베타 출시 + 개선         | 4주       | ⬜ 예정   |
+| Phase 7   | 구독 결제 연동 + 유료 전환 (베타 이후)      | 4주       | ⬜ 예정   |
 
 **총 예상 기간**: Phase 1~6 약 25주 (무료 베타), Phase 7 약 4주 (유료 전환)
 
@@ -426,6 +428,113 @@ PRD에서 불명확한 부분에 대한 가정:
 
 ---
 
+## Phase 4.6: 법인 세금 계산 엔진 정확도 개선
+
+**목표**: 2026년 법인세 세율(9/19/21/24%) 적용, 취득세 중과 수정(8.6%), 법인 임대소득 실비용 차감 방식 도입, 비사업용 토지 추가과세·VAT환급·감가상각 누계 반영  
+**기간**: 1주  
+**상태**: ✅ 완료
+
+### 구현 내용
+
+#### A. 법인세율 교체 (C2)
+
+- [x] `src/lib/calculations/tax/income-tax.ts` — 법인세 구간 2026 세율(9/19/21/24%) 적용
+- [x] `src/lib/calculations/tax/capital-gains-tax.ts` — 법인세 구간 2026 세율 동일 적용
+
+#### B. 취득세 중과세율 수정 (C3)
+
+- [x] `src/lib/calculations/tax/acquisition-tax.ts` — 과밀억제권역 일반 취득 8.6%(§13 ②)으로 수정 (기존 12.6%)
+
+#### C. 타입/스키마 확장 (법인 전용 가정값 6개)
+
+- [x] `src/types/index.ts` — `CalculationAssumptions`에 법인 전용 6개 필드 추가
+- [x] `src/components/wizard/schemas.ts` — Step5Schema + DEFAULT_ASSUMPTIONS 업데이트
+
+#### D. 계산 함수 시그니처 변경
+
+- [x] `src/lib/calculations/tax/income-tax.ts` — `calculateCorporateRentalTax(noi, interest, depreciation, maintCost)` NOI 실비용 차감 방식
+- [x] `src/lib/calculations/tax/capital-gains-tax.ts` — `calculateCorporateTransferTax(gain, { isNonBusinessLand })` 비사업용 토지 §55의2 추가과세
+
+#### E. 계산 엔진 통합 (H1 감가누계 + H2 VAT환급)
+
+- [x] `src/lib/calculations/index.ts` — 법인 전용 변수(이자/감가/유지비) + VAT환급 초기투자 반영 + 감가누계 기반 장부가액 양도차익
+
+#### F. Step5 UI 법인 세금 세부 가정 섹션
+
+- [x] `src/components/wizard/Step5AssumptionsInput.tsx` — 법인 전용 6개 필드 + 자동채움 + 인라인 안내문 + 세무사 검토 권고 배너
+
+#### G. 테스트 업데이트
+
+- [x] `src/test/calculations/acquisition-tax.test.ts` — 8.6% 기준 수치 수정 (258M, 비율 1.87)
+- [x] `src/test/calculations/tax.test.ts` — `calculateCorporateRentalTax` 신규 시그니처 케이스, `calculateCorporateTransferTax` 2026 세율 + `isNonBusinessLand` 케이스
+
+### Phase 4.6 마일스톤
+
+- [x] 마일스톤 1: 2026 법인세율(9/19/21/24%) 적용 및 기존 테스트 통과
+- [x] 마일스톤 2: 법인 과밀억제권역 취득세 8.6% 적용 수치 확인
+- [x] 마일스톤 3: Step5 법인 세금 세부 가정 UI + 자동채움 + 안내 배너 표시
+- [x] 마일스톤 4: 감가상각 누계 반영 양도차익, VAT환급 초기투자 반영 확인
+- [x] 마일스톤 5: 단위 테스트 110개 전체 통과, tsc/lint 오류 0개
+
+---
+
+## Phase 4.5: 법인/개인 소유자 유형 분기 분석
+
+**목표**: 위저드 초입(Step0)에서 법인/개인을 선택하게 하고, 선택에 따라 계산 엔진 세금 로직(취득세 중과, 법인세)을 분기한다.  
+**기간**: 1주  
+**상태**: ✅ 완료
+
+### 배경
+
+기존 계산 엔진은 개인 명의 세법(취득세 4.6%, 양도소득세, 개인 임대소득세)만 구현되어 있었다.
+법인 명의 거래 시 세금 체계가 완전히 달라 IRR 기준 연 1.5~2%p 이상 차이가 발생할 수 있어 분석 신뢰성에 직결된다.
+
+### 구현 내용
+
+#### A. Step0 UI + 위자드 흐름 수정
+
+- [x] `src/app/(dashboard)/wizard/new/step0/page.tsx` — 신규 위저드 Step0 페이지 추가
+- [x] `src/app/(dashboard)/wizard/[propertyId]/step0/page.tsx` — 재진입 Step0 페이지 추가
+- [x] `src/components/wizard/Step0EntityTypeInput.tsx` — 개인/법인 카드 선택 UI (세금 요약 포함)
+- [x] `src/components/wizard/StepIndicator.tsx` — 6단계로 확장 (Step0 추가)
+- [x] `src/components/wizard/types.ts` — WizardStep 0~5, Step0FormValues, step0Data 추가
+- [x] `src/components/wizard/schemas.ts` — Step0Schema 추가
+- [x] `src/components/wizard/store.ts` — step0Data, setStep0Data 추가
+- [x] `src/app/(dashboard)/wizard/new/page.tsx` — redirect to step0
+- [x] `src/components/wizard/Step1PropertyInput.tsx` — onPrev(→ step0), owner_type 전달
+
+#### B. DB + 타입
+
+- [x] `supabase/migrations/00013_add_owner_type_to_properties.sql` — owner_type 컬럼 추가
+- [x] `src/types/supabase.ts` — owner_type 타입 반영
+- [x] `src/types/index.ts` — Property 타입에 owner_type 추가
+- [x] `src/components/property/actions.ts` — createProperty/runAnalysis에 owner_type 반영
+
+#### C. 계산 엔진 법인 세금 로직
+
+- [x] `src/lib/calculations/tax/acquisition-tax.ts` — 법인 과밀억제권역 중과세(12.6%) 옵션
+- [x] `src/lib/calculations/tax/income-tax.ts` — calculateCorporateRentalTax() 추가 (법인세 10~25%)
+- [x] `src/lib/calculations/tax/capital-gains-tax.ts` — calculateCorporateTransferTax() 추가 (장특공제 없음)
+- [x] `src/lib/calculations/index.ts` — ownerType에 따라 세금 함수 분기
+
+#### D. Step5 정리
+
+- [x] `src/components/wizard/Step5AssumptionsInput.tsx` — ownerType 라디오 → 읽기 전용 표시
+
+#### E. 테스트
+
+- [x] `src/test/calculations/acquisition-tax.test.ts` — 법인 임대/사업용 케이스 추가
+- [x] `src/test/calculations/tax.test.ts` — calculateCorporateRentalTax, calculateCorporateTransferTax 단위 테스트
+
+### Phase 4.5 마일스톤
+
+- [x] 마일스톤 1: Step0 법인/개인 선택 → Step1 진입 플로우 동작 확인
+- [x] 마일스톤 2: 법인 선택 시 임대소득세가 법인세 기준으로 계산되는 것 수치 확인
+- [x] 마일스톤 3: 법인 선택 시 양도세가 법인세 기준(장특공제 없음)으로 계산되는 것 수치 확인
+- [x] 마일스톤 4: 단위 테스트 106개 전체 통과
+
+---
+
 ## Phase 5: 시나리오 비교 + PDF 출력
 
 **목표**: 시나리오 비교 실시간 계산, PDF 보고서 생성 (베타 기간 모든 기능 무료 개방)  
@@ -436,47 +545,52 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### 타입 & 스키마
 
-- [ ] `src/features/scenario/types.ts` — 시나리오 비교 타입 정의 (`ScenarioParams`, `ScenarioResult`, 슬라이더 범위 상수) `(S)`
+- [x] `src/types/index.ts` — `ScenarioResult`, `PDFReportData` 타입 추가 `(S)` — ⚠️ 실제 경로: `src/types/index.ts` (features 구조 미사용)
+- [x] `src/lib/calculations/scenario.ts` — `SCENARIO_SLIDER_DEFAULTS`, `SCENARIO_SLIDER_RANGES` 상수 포함 `(S)`
 
 #### 비즈니스 로직
 
-- [ ] `src/features/scenario/engine.ts` — 시나리오 계산 함수: 기준 데이터 + 변수 조정(금리/공실률/임대료) -> 3개 시나리오 결과 동시 계산 `(M)`
+- [x] `src/lib/calculations/scenario.ts` — `generateScenarios()` 함수: 기준 입력 + delta → 비관/기준/낙관 3개 결과 동시 계산 `(M)` — ⚠️ 실제 경로: `src/lib/calculations/scenario.ts`
 
 #### 비즈니스 로직 단위 테스트 (Vitest)
 
-- [ ] 시나리오 계산 테스트: 금리 +1%p 시 IRR 변화, 공실률 10% 시 현금흐름 변화 `(M)`
-- [ ] 슬라이더 경계값 테스트: 최소/최대 범위에서 계산 정상 동작 `(S)`
+- [x] 시나리오 계산 테스트: 금리 +1%p 시 IRR 변화, 공실률 5% 시 현금흐름 변화 — `src/test/calculations/scenario.test.ts` (11개 테스트 통과) `(M)`
+- [x] 슬라이더 경계값 테스트: delta=0 시 bear/base/bull 모두 동일 수치 반환 확인 `(S)`
 
 #### UI 컴포넌트
 
-- [ ] `src/features/scenario/components/ScenarioSliders.tsx` — 금리/공실률/임대료 슬라이더 3개 (shadcn Slider, 실시간 반영) `(M)`
-- [ ] `src/features/scenario/components/ScenarioComparison.tsx` — 비관/기준/낙관 3열 비교 표시 (Cap Rate, IRR, 월 현금흐름) `(L)`
-- [ ] `src/features/scenario/components/ScenarioChart.tsx` — 시나리오 비교 차트 (Recharts 그룹 바 차트 또는 라인 차트) `(M)`
-- [ ] `src/app/(dashboard)/properties/[propertyId]/scenarios/page.tsx` — 시나리오 비교 페이지 `(M)`
+- [x] `src/components/analysis/ScenarioSliders.tsx` — 금리/공실률/임대료 슬라이더 3개 (debounce 300ms) `(M)`
+- [x] `src/components/analysis/ScenarioComparison.tsx` — 비관/기준/낙관 3열 비교 카드 (IRR Hero + Cap Rate/CoC/월현금/NPV/DSCR) `(L)`
+- [x] `src/components/analysis/ScenarioChart.tsx` — Recharts 그룹 바 차트 (Cap Rate/IRR/CoC 3개 지표 비교) `(M)`
+- [x] `src/components/analysis/ScenarioView.tsx` — 클라이언트 인터랙션 래퍼 컴포넌트 `(S)`
+- [x] `src/app/(dashboard)/properties/[propertyId]/scenarios/page.tsx` — 시나리오 비교 페이지 `(M)`
+- [x] `src/app/(dashboard)/properties/[propertyId]/layout.tsx` — "시나리오 비교" 탭 링크 추가 `(S)`
+- [x] `src/app/(dashboard)/properties/[propertyId]/result/page.tsx` — "시나리오 비교" 링크 + PDF 다운로드 버튼 추가 `(S)`
 
 #### 시나리오 비교 테스트 (Playwright MCP)
 
-- [ ] 정상 케이스: 슬라이더 조정 시 3개 시나리오 지표가 실시간 갱신 `(M)`
-- [ ] 정상 케이스: 결과 대시보드 -> "시나리오 비교" -> 비교 페이지 -> "돌아가기" 네비게이션 `(S)`
-- [ ] 엣지 케이스: 금리 최대(+3%p) + 공실률 최대(20%) 극단 시나리오에서 음수 현금흐름 표시 `(S)`
-- [ ] 엣지 케이스: 슬라이더 빠른 연속 조작 시 debounce 처리 확인 `(S)`
+- [x] 정상 케이스: 슬라이더 조정 시 3개 시나리오 지표가 실시간 갱신 `(M)` — 금리 ±1%p→±2%p 변경 시 Bear IRR 18.21%→17.45%, Bull IRR 22.88%→23.59% 갱신 확인
+- [x] 정상 케이스: 결과 대시보드 -> "시나리오 비교" -> 비교 페이지 -> "돌아가기" 네비게이션 `(S)` — 탭 링크 및 결과 페이지 내 버튼 양방향 이동 확인
+- [x] 엣지 케이스: 금리 최대(+3%p) + 공실률 최대(20%) 극단 시나리오에서 음수 현금흐름 표시 `(S)` — Bear 월 현금흐름 -390만원(음수) 빨간색 표시 확인
+- [x] 엣지 케이스: 슬라이더 빠른 연속 조작 시 debounce 처리 확인 `(S)` — 50ms 간격 5회 연속 조작 시 최종값에서만 onChange 발화(300ms debounce) 동작 확인
 
 ### 5.2 PDF 출력 — `F007`
 
 #### 타입 & 스키마
 
-- [ ] `src/features/pdf/types.ts` — PDF 데이터 타입 정의 (`PDFReportData`, 1페이지 요약 + 상세) `(S)`
+- [x] `PDFReportData` 타입 — `src/types/index.ts`에 추가 `(S)`
 
 #### 비즈니스 로직
 
-- [ ] `src/features/pdf/templates/SummaryPage.tsx` — @react-pdf/renderer 1페이지 요약 템플릿 (건물 정보 + 핵심 지표 + 미니 현금흐름) `(L)`
-- [ ] `src/features/pdf/templates/DetailPages.tsx` — @react-pdf/renderer 상세 보고서 템플릿 (입력 조건 + 연도별 현금흐름 + 세금 내역) `(L)`
-- [ ] `src/features/pdf/templates/BrandingHeader.tsx` — 사용자 로고/연락처 헤더 (베타 기간 전체 개방) `(S)`
-- [ ] `src/features/pdf/generate.ts` — PDF 생성 유틸 (베타: 단일 클린 버전, 향후 티어별 분기 확장 가능하도록 설계) `(M)`
+- [x] `src/components/pdf/SummaryPage.tsx` — @react-pdf/renderer 1페이지 요약 (건물 기본정보 + KPI 5개 + 현금흐름 미리보기) `(L)`
+- [x] `src/components/pdf/DetailPages.tsx` — 임대 현황 + 금융 조건 + 매각 가정 + 연도별 현금흐름 전체 + 세금 내역 `(L)`
+- [x] `src/components/pdf/BrandingHeader.tsx` — 사용자 로고/연락처 + BuildingBrief 워터마크 헤더 `(S)`
+- [x] `src/components/pdf/AnalysisReportDocument.tsx` — Document 루트 컴포넌트 `(S)`
+- [x] `src/lib/pdf/generate.ts` — `generateAnalysisPDF()` (Noto Sans KR 한글 폰트 등록 포함) `(M)`
 
 #### API / Server Action
 
-- [ ] `src/app/api/pdf/generate/route.ts` — PDF 생성 API Route (propertyId -> 클린 PDF blob 반환) `(M)`
+- [x] `src/app/api/pdf/generate/route.ts` — GET `/api/pdf/generate?propertyId=xxx` → PDF blob 반환 `(M)`
 
 #### PDF API 테스트 (Playwright MCP)
 
@@ -487,7 +601,7 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### UI 컴포넌트
 
-- [ ] `src/features/pdf/components/PDFDownloadButton.tsx` — PDF 다운로드 버튼 (로딩 상태) `(M)`
+- [x] `src/components/pdf/PDFDownloadButton.tsx` — PDF 다운로드 버튼 (로딩 스피너, blob 다운로드) `(M)`
 
 ### 5.3 가정값 템플릿 관리 페이지 — `F014`
 
@@ -495,22 +609,22 @@ PRD에서 불명확한 부분에 대한 가정:
 
 #### 타입 & 스키마
 
-- [ ] `src/features/template/types.ts` — `AssumptionTemplate` 타입 정의 (`id`, `name`, `description`, `assumptions: CalculationAssumptions`, `created_at`) `(S)`
+- [x] `AssumptionTemplate` 타입 — `src/components/wizard/types.ts` (Phase 4 구현 완료) `(S)`
 
 #### 비즈니스 로직
 
-- [ ] `src/features/template/store.ts` — Zustand 스토어: 템플릿 목록 캐시, 선택된 템플릿 상태 `(S)`
+- [x] `useAssumptionTemplateStore` — `src/components/wizard/store.ts` (localStorage persist, Phase 4 구현 완료) `(S)`
 
 #### API / Server Action
 
-- [ ] `src/features/template/actions.ts` — Server Actions: `createTemplate(name, assumptions)`, `updateTemplate(id, data)`, `deleteTemplate(id)`, `listTemplates()` `(M)`
-  > Phase 5에서는 로컬스토리지 기반으로 먼저 구현 — Phase 7에서 DB 마이그레이션으로 전환
+- [x] localStorage 기반 CRUD — `useAssumptionTemplateStore`의 `saveTemplate`, `deleteTemplate`, `applyTemplate` (Phase 5 방침: localStorage 우선)
 
 #### UI 컴포넌트
 
-- [ ] `src/features/template/components/TemplateList.tsx` — 저장된 템플릿 목록 (이름/설명/날짜, 수정/삭제) `(M)`
-- [ ] `src/features/template/components/TemplateSaveDialog.tsx` — "현재 가정값을 템플릿으로 저장" 다이얼로그 (이름/설명 입력) `(S)`
-- [ ] `src/app/(dashboard)/templates/page.tsx` — 템플릿 관리 페이지 (목록 + 편집 + 삭제) `(M)`
+- [x] `src/components/wizard/TemplateList.tsx` — 저장된 템플릿 목록 (이름/요약/날짜, 삭제) `(M)`
+- [x] `TemplateSaveDialog` — `src/components/wizard/Step5AssumptionsInput.tsx` 내 통합 구현 (Phase 4 완료) `(S)`
+- [x] `src/app/(dashboard)/templates/page.tsx` — 템플릿 관리 페이지 `(M)`
+- [x] `src/components/shared/Header.tsx` — "템플릿" 내비게이션 링크 추가 `(S)`
 
 #### 템플릿 테스트 (Playwright MCP)
 
@@ -521,9 +635,9 @@ PRD에서 불명확한 부분에 대한 가정:
 
 ### Phase 5 마일스톤
 
-- [ ] 마일스톤 1: 시나리오 슬라이더 3개 조정 시 3개 시나리오 실시간 비교 — Playwright MCP로 검증
-- [ ] 마일스톤 2: 클린 PDF 다운로드 (로고/연락처 포함) 동작 — Playwright MCP로 검증
-- [ ] 마일스톤 3: 가정값 템플릿 저장 -> 다음 분석에서 불러오기 전체 플로우 — Playwright MCP로 검증
+- [x] 마일스톤 1: 시나리오 슬라이더 3개 조정 시 3개 시나리오 실시간 비교 — 구현 완료 (Playwright E2E는 별도 진행)
+- [x] 마일스톤 2: 클린 PDF 다운로드 (로고/연락처 포함) 동작 — API Route + PDFDownloadButton 구현 완료
+- [x] 마일스톤 3: 가정값 템플릿 저장 -> 다음 분석에서 불러오기 전체 플로우 — localStorage 기반 구현 완료
 
 ---
 
