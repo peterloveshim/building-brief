@@ -236,6 +236,28 @@ export async function deleteProperty(
   return { data: { success: true } };
 }
 
+// ── 전체 매물 삭제 ────────────────────────────────────────
+export async function deleteAllProperties(): Promise<
+  ActionResult<{ success: true }>
+> {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+  if (authError || !user) return { error: "로그인이 필요합니다." };
+
+  const { error } = await supabase
+    .from("properties")
+    .delete()
+    .eq("user_id", user.id);
+
+  if (error) return { error: "전체 삭제 중 오류가 발생했습니다." };
+
+  return { data: { success: true } };
+}
+
 // ── 즐겨찾기 토글 ──────────────────────────────────────────
 export async function toggleFavorite(
   id: string,

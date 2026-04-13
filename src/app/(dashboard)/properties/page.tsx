@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { PropertyList } from "@/components/property/PropertyList";
 import { getProperties } from "@/components/property/actions";
+import { DeleteAllButton } from "@/components/property/DeleteAllButton";
 
 export const metadata = {
   title: "매물 목록 — Building Brief",
@@ -34,12 +35,15 @@ export default async function PropertiesPage() {
           </h1>
         </div>
 
-        <Link
-          href="/wizard/new"
-          className="bg-(--color-foreground) px-5 py-2 text-sm font-medium text-white hover:bg-(--color-foreground)/90"
-        >
-          + 새 분석 시작
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            href="/wizard/new"
+            className="border border-transparent bg-(--color-foreground) px-5 py-2 text-sm font-medium text-white hover:bg-(--color-foreground)/90"
+          >
+            + 새 분석 시작
+          </Link>
+          <DeleteAllButton />
+        </div>
       </div>
 
       {/* 매물 목록 */}
