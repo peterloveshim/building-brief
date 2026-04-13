@@ -1,22 +1,26 @@
-import ReactPDF, { Font } from "@react-pdf/renderer";
+import path from "path";
+import { renderToBuffer, Font } from "@react-pdf/renderer";
 import type { PDFReportData } from "@/types";
 import { AnalysisReportDocument } from "@/components/pdf/AnalysisReportDocument";
+import { generatePrintHTML } from "./print-template";
+import { htmlToPDF } from "./puppeteer";
 
 // ── 한글 폰트 등록 ─────────────────────────────────────────
-// Noto Sans KR (Google Fonts CDN) — 서버 사이드에서만 로드
+// public/fonts/ 에 저장된 로컬 TTF 사용 (react-pdf는 woff2 미지원)
 let fontRegistered = false;
 
 function ensureFontRegistered() {
   if (fontRegistered) return;
+  const fontDir = path.join(process.cwd(), "public", "fonts");
   Font.register({
     family: "NotoSansKR",
     fonts: [
       {
-        src: "https://fonts.gstatic.com/s/notosanskr/v36/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.0.woff2",
+        src: path.join(fontDir, "NotoSansKR-Regular.ttf"),
         fontWeight: 400,
       },
       {
-        src: "https://fonts.gstatic.com/s/notosanskr/v36/PbykFmXiEBPT4ITbgNA5Cgm20xz64px_1hVWr0wuPNGmlQNMEfD4.1.woff2",
+        src: path.join(fontDir, "NotoSansKR-Bold.ttf"),
         fontWeight: 700,
       },
     ],
@@ -25,7 +29,7 @@ function ensureFontRegistered() {
 }
 
 /**
- * 분석 보고서 PDF를 생성하여 Buffer로 반환한다.
+ * 분석 보고서 PDF를 생성하여 Buffer로 반환한다 (react-pdf 구현, 레거시).
  * 반드시 서버(API Route / Server Action)에서만 호출할 것.
  */
 export async function generateAnalysisPDF(
@@ -34,6 +38,18 @@ export async function generateAnalysisPDF(
   ensureFontRegistered();
 
   const doc = AnalysisReportDocument({ data });
-  const stream = await ReactPDF.renderToBuffer(doc);
-  return stream as unknown as Buffer;
+  const buffer = await renderToBuffer(doc);
+  return buffer as unknown as Buffer;
+}
+
+/**
+ * 분석 보고서 PDF를 Puppeteer(Chromium)로 생성하여 Buffer로 반환한다.
+ * 차트·한글 폰트·디자인 시스템이 그대로 반영된 고품질 PDF.
+ * 반드시 서버(API Route / Server Action)에서만 호출할 것.
+ */
+export async function generateAnalysisPDFPuppeteer(
+  data: PDFReportData,
+): Promise<Buffer> {
+  const html = generatePrintHTML(data);
+  return htmlToPDF(html);
 }

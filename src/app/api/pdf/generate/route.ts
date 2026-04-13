@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { generateAnalysisPDF } from "@/lib/pdf/generate";
+import { generateAnalysisPDFPuppeteer } from "@/lib/pdf/generate";
 import type { PDFReportData } from "@/types";
 
 export async function GET(request: NextRequest) {
@@ -107,7 +107,7 @@ export async function GET(request: NextRequest) {
   };
 
   try {
-    const pdfBuffer = await generateAnalysisPDF(pdfData);
+    const pdfBuffer = await generateAnalysisPDFPuppeteer(pdfData);
     // Buffer를 Uint8Array로 변환하여 Web API와 호환
     const uint8Array = new Uint8Array(pdfBuffer);
 

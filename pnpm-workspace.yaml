@@ -1,3 +1,8 @@
 ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
+  - esbuild
+  - msw
+
+onlyBuiltDependencies:
+  - puppeteer

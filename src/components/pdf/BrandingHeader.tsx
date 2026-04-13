@@ -10,7 +10,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
-    borderBottom: "1px solid #E5E5E5",
+    borderBottom: "1px solid #000000",
     paddingBottom: 10,
     marginBottom: 16,
   },
@@ -30,12 +30,12 @@ const styles = StyleSheet.create({
   userName: {
     fontSize: 10,
     fontWeight: 700,
-    color: "#0A0A0A",
+    color: "#000000",
     fontFamily: "NotoSansKR",
   },
   userContact: {
     fontSize: 8,
-    color: "#6B6B6B",
+    color: "#000000",
     fontFamily: "NotoSansKR",
   },
   rightSection: {
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
   },
   generatedAt: {
     fontSize: 7,
-    color: "#9CA3AF",
+    color: "#000000",
     fontFamily: "NotoSansKR",
   },
 });
