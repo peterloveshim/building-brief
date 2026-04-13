@@ -58,6 +58,10 @@
   /* ── 폰트 ── */
   --font-sans: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
   --font-mono: var(--font-geist-mono, ui-monospace, monospace);
+
+  /* ── 텍스트 스케일 (14인치 고해상도 모니터 가독성 보정) ── */
+  --text-xs: 0.8125rem; /* 12px → 13px */
+  --text-sm: 0.9375rem; /* 14px → 15px */
 }
 
 @layer base {
