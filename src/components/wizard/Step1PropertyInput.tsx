@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useCallback } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { AddressSearch } from "@/components/property/AddressSearch";
 import { BuildingInfoCard } from "@/components/property/BuildingInfoCard";
 import { NaverMapView } from "@/components/property/NaverMapView";
 import { NearbyTransactionList } from "@/components/property/NearbyTransactionList";
+import { PriceInput } from "@/components/ui/price-input";
 import { WizardLayout } from "./WizardLayout";
 import { useWizardStore } from "./store";
 import { Step1Schema } from "./schemas";
@@ -50,10 +51,10 @@ export function Step1PropertyInput({
   } = useWizardStore();
 
   const {
-    register,
     handleSubmit,
     setValue,
     watch,
+    control,
     formState: { errors },
   } = useForm<Step1FormValues>({
     resolver: zodResolver(Step1Schema),
@@ -237,14 +238,20 @@ export function Step1PropertyInput({
                 >
                   매수가 (원)
                 </label>
-                <input
-                  id="purchase_price"
-                  type="number"
-                  step="10000000"
-                  {...register("purchase_price", { valueAsNumber: true })}
-                  className="w-full border border-(--color-border) bg-white px-3 py-2 text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
-                  placeholder="예: 4500000000"
-                  aria-describedby="purchase_price_display"
+                <Controller
+                  name="purchase_price"
+                  control={control}
+                  render={({ field }) => (
+                    <PriceInput
+                      id="purchase_price"
+                      value={field.value ?? 0}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      className="w-full border border-(--color-border) bg-white px-3 py-2 text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
+                      placeholder="예: 4,500,000,000"
+                      aria-describedby="purchase_price_display"
+                    />
+                  )}
                 />
                 {errors.purchase_price && (
                   <p className="mt-1 text-xs text-(--color-negative)">

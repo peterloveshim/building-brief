@@ -1,9 +1,10 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { PriceInput } from "@/components/ui/price-input";
 import { WizardLayout } from "./WizardLayout";
 import { useWizardStore } from "./store";
 import { Step4Schema } from "./schemas";
@@ -64,6 +65,7 @@ export function Step4SaleInput({
     register,
     handleSubmit,
     watch,
+    control,
     formState: { errors, isValid },
   } = useForm<Step4FormValues>({
     resolver: zodResolver(Step4Schema),
@@ -254,12 +256,19 @@ export function Step4SaleInput({
                 >
                   예상 매각가 (원)
                 </label>
-                <input
-                  id="manual_sale_price"
-                  type="number"
-                  step="10000000"
-                  {...register("manual_sale_price", { valueAsNumber: true })}
-                  className="w-full border border-(--color-border) bg-white px-3 py-2 text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
+                <Controller
+                  name="manual_sale_price"
+                  control={control}
+                  render={({ field }) => (
+                    <PriceInput
+                      id="manual_sale_price"
+                      value={field.value ?? 0}
+                      onChange={field.onChange}
+                      onBlur={field.onBlur}
+                      className="w-full border border-(--color-border) bg-white px-3 py-2 text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
+                      placeholder="예: 5,000,000,000"
+                    />
+                  )}
                 />
                 {errors.manual_sale_price && (
                   <p className="mt-1 text-xs text-(--color-negative)">

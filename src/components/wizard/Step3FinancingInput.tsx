@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useEffect, useCallback } from "react";
+import { PriceInput } from "@/components/ui/price-input";
 import { WizardLayout } from "./WizardLayout";
 import { useWizardStore } from "./store";
 import { Step3Schema } from "./schemas";
@@ -75,8 +76,7 @@ export function Step3FinancingInput({
 
   // 자기자본 변경 → 대출금액 자동 계산
   const handleEquityChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const val = parseFloat(e.target.value) || 0;
+    (val: number) => {
       setValue("equity", val, { shouldValidate: true });
       if (purchasePrice > 0) {
         setValue("loan_amount", Math.max(0, purchasePrice - val), {
@@ -89,8 +89,7 @@ export function Step3FinancingInput({
 
   // 대출금액 변경 → 자기자본 자동 계산
   const handleLoanChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement>) => {
-      const val = parseFloat(e.target.value) || 0;
+    (val: number) => {
       setValue("loan_amount", val, { shouldValidate: true });
       if (purchasePrice > 0) {
         setValue("equity", Math.max(0, purchasePrice - val), {
@@ -213,11 +212,9 @@ export function Step3FinancingInput({
                 >
                   자기자본 (원)
                 </label>
-                <input
+                <PriceInput
                   id="equity"
-                  type="number"
-                  step="10000000"
-                  value={equity}
+                  value={equity ?? 0}
                   onChange={handleEquityChange}
                   className="w-full border border-(--color-border) bg-white px-3 py-2 text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
                 />
@@ -242,11 +239,9 @@ export function Step3FinancingInput({
                   >
                     대출금액 (원)
                   </label>
-                  <input
+                  <PriceInput
                     id="loan_amount"
-                    type="number"
-                    step="10000000"
-                    value={loanAmount}
+                    value={loanAmount ?? 0}
                     onChange={handleLoanChange}
                     className="w-full border border-(--color-border) bg-white px-3 py-2 text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
                   />

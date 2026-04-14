@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { PriceInput } from "@/components/ui/price-input";
 import { useRouter } from "next/navigation";
 import { WizardLayout } from "./WizardLayout";
 import { AssumptionTemplateSelector } from "./AssumptionTemplateSelector";
@@ -81,12 +82,9 @@ function KrwInput({
 }) {
   return (
     <div className="flex items-center gap-1">
-      <input
-        type="number"
-        step={1000000}
-        min={0}
+      <PriceInput
         value={value ?? 0}
-        onChange={(e) => onChange(parseFloat(e.target.value) || 0)}
+        onChange={onChange}
         className="w-28 border border-(--color-border) bg-white px-2 py-1 text-right text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
         aria-label={label}
       />

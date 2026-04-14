@@ -1,9 +1,10 @@
 "use client";
 
-import { useFieldArray, useForm } from "react-hook-form";
+import { useFieldArray, useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { PriceInput } from "@/components/ui/price-input";
 import { WizardLayout } from "./WizardLayout";
 import { LeaseReferencePanel } from "./LeaseReferencePanel";
 import { useWizardStore } from "./store";
@@ -234,25 +235,33 @@ export function Step2LeaseInput({
                         />
                       </td>
                       <td className="px-3 py-2">
-                        <input
-                          type="number"
-                          step="10000"
-                          {...register(`units.${index}.monthly_rent`, {
-                            valueAsNumber: true,
-                          })}
-                          className="w-full border border-(--color-border) bg-white px-2 py-1 text-right text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
-                          aria-label={`${index + 1}번 호실 월세`}
+                        <Controller
+                          name={`units.${index}.monthly_rent`}
+                          control={control}
+                          render={({ field }) => (
+                            <PriceInput
+                              value={field.value ?? 0}
+                              onChange={field.onChange}
+                              onBlur={field.onBlur}
+                              className="w-full border border-(--color-border) bg-white px-2 py-1 text-right text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
+                              aria-label={`${index + 1}번 호실 월세`}
+                            />
+                          )}
                         />
                       </td>
                       <td className="px-3 py-2">
-                        <input
-                          type="number"
-                          step="1000000"
-                          {...register(`units.${index}.deposit`, {
-                            valueAsNumber: true,
-                          })}
-                          className="w-full border border-(--color-border) bg-white px-2 py-1 text-right text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
-                          aria-label={`${index + 1}번 호실 보증금`}
+                        <Controller
+                          name={`units.${index}.deposit`}
+                          control={control}
+                          render={({ field }) => (
+                            <PriceInput
+                              value={field.value ?? 0}
+                              onChange={field.onChange}
+                              onBlur={field.onBlur}
+                              className="w-full border border-(--color-border) bg-white px-2 py-1 text-right text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
+                              aria-label={`${index + 1}번 호실 보증금`}
+                            />
+                          )}
                         />
                       </td>
                       <td className="px-3 py-2 text-center">
