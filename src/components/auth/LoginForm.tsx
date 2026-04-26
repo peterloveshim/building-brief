@@ -4,7 +4,7 @@ import { useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { signInWithEmail, signInWithGoogle } from "@/components/auth/actions";
+import { signInWithEmail } from "@/components/auth/actions";
 
 const schema = z.object({
   email: z.string().email("유효한 이메일을 입력하세요."),
@@ -16,7 +16,6 @@ type FormValues = z.infer<typeof schema>;
 export function LoginForm() {
   const [serverError, setServerError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
-  const [isGooglePending, startGoogleTransition] = useTransition();
 
   const {
     register,
@@ -32,12 +31,6 @@ export function LoginForm() {
       if (result && "error" in result) {
         setServerError(result.error);
       }
-    });
-  };
-
-  const handleGoogle = () => {
-    startGoogleTransition(async () => {
-      await signInWithGoogle();
     });
   };
 
@@ -101,23 +94,6 @@ export function LoginForm() {
         className="w-full rounded-none bg-(--color-foreground) px-4 py-2 text-sm font-medium text-white hover:bg-foreground/90 disabled:opacity-50"
       >
         {isPending ? "처리 중..." : "로그인"}
-      </button>
-
-      {/* 구분선 */}
-      <div className="flex items-center gap-3">
-        <div className="h-px flex-1 bg-(--color-border)" />
-        <span className="text-xs text-(--color-muted)">또는</span>
-        <div className="h-px flex-1 bg-(--color-border)" />
-      </div>
-
-      {/* Google 로그인 */}
-      <button
-        type="button"
-        onClick={handleGoogle}
-        disabled={isGooglePending}
-        className="w-full rounded-none border border-(--color-border) bg-white px-4 py-2 text-sm font-medium text-(--color-foreground) hover:bg-(--color-surface) disabled:opacity-50"
-      >
-        {isGooglePending ? "처리 중..." : "Google로 계속하기"}
       </button>
     </form>
   );

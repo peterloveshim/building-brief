@@ -30,10 +30,7 @@ export async function signUpWithEmail(
 
   const supabase = await createClient();
 
-  const siteUrl =
-    process.env.NEXT_PUBLIC_SITE_URL ??
-    process.env.NEXT_PUBLIC_APP_URL ??
-    "https://localhost:3000";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://localhost:3000";
 
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
