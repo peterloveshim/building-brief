@@ -210,12 +210,13 @@ export function Step3FinancingInput({
                   htmlFor="equity"
                   className="mb-1 block text-sm font-medium text-(--color-foreground)"
                 >
-                  자기자본 (원)
+                  자기자본 (만원)
                 </label>
                 <PriceInput
                   id="equity"
                   value={equity ?? 0}
                   onChange={handleEquityChange}
+                  manwon
                   className="w-full border border-(--color-border) bg-white px-3 py-2 text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
                 />
                 {errors.equity && (
@@ -237,12 +238,13 @@ export function Step3FinancingInput({
                     htmlFor="loan_amount"
                     className="mb-1 block text-sm font-medium text-(--color-foreground)"
                   >
-                    대출금액 (원)
+                    대출금액 (만원)
                   </label>
                   <PriceInput
                     id="loan_amount"
                     value={loanAmount ?? 0}
                     onChange={handleLoanChange}
+                    manwon
                     className="w-full border border-(--color-border) bg-white px-3 py-2 text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
                   />
                   {loanAmount > 0 && (

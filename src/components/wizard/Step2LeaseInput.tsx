@@ -169,10 +169,10 @@ export function Step2LeaseInput({
                       면적(㎡)
                     </th>
                     <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-(--color-muted) w-28">
-                      월세(원)
+                      월세(만원)
                     </th>
                     <th className="px-3 py-2 text-right text-xs font-semibold uppercase tracking-wide text-(--color-muted) w-28">
-                      보증금(원)
+                      보증금(만원)
                     </th>
                     <th className="px-3 py-2 text-center text-xs font-semibold uppercase tracking-wide text-(--color-muted) w-16">
                       공실
@@ -243,6 +243,7 @@ export function Step2LeaseInput({
                               value={field.value ?? 0}
                               onChange={field.onChange}
                               onBlur={field.onBlur}
+                              manwon
                               className="w-full border border-(--color-border) bg-white px-2 py-1 text-right text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
                               aria-label={`${index + 1}번 호실 월세`}
                             />
@@ -258,6 +259,7 @@ export function Step2LeaseInput({
                               value={field.value ?? 0}
                               onChange={field.onChange}
                               onBlur={field.onBlur}
+                              manwon
                               className="w-full border border-(--color-border) bg-white px-2 py-1 text-right text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
                               aria-label={`${index + 1}번 호실 보증금`}
                             />

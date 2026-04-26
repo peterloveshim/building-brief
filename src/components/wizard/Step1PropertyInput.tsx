@@ -236,7 +236,7 @@ export function Step1PropertyInput({
                   htmlFor="purchase_price"
                   className="mb-1 block text-sm font-medium text-(--color-foreground)"
                 >
-                  매수가 (원)
+                  매수가 (만원)
                 </label>
                 <Controller
                   name="purchase_price"
@@ -247,8 +247,9 @@ export function Step1PropertyInput({
                       value={field.value ?? 0}
                       onChange={field.onChange}
                       onBlur={field.onBlur}
+                      manwon
                       className="w-full border border-(--color-border) bg-white px-3 py-2 text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
-                      placeholder="예: 4,500,000,000"
+                      placeholder="예: 800,000"
                       aria-describedby="purchase_price_display"
                     />
                   )}

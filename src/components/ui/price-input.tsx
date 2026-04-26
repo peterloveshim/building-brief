@@ -12,6 +12,8 @@ type PriceInputProps = {
   disabled?: boolean;
   "aria-label"?: string;
   "aria-describedby"?: string;
+  /** true이면 만원 단위로 표시하고, onChange는 원 단위(×10,000)로 emit */
+  manwon?: boolean;
 };
 
 /**
@@ -24,6 +26,7 @@ export function PriceInput({
   value,
   onChange,
   onBlur,
+  manwon,
   ...rest
 }: PriceInputProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -38,7 +41,8 @@ export function PriceInput({
 
     const raw = el.value.replace(/[^0-9]/g, "");
     const num = raw ? parseInt(raw, 10) : 0;
-    onChange(num);
+    // manwon=true이면 사용자가 입력한 만원 값을 원으로 변환해 emit
+    onChange(manwon ? num * 10_000 : num);
 
     // React 리렌더링 후 커서 위치 복원
     requestAnimationFrame(() => {
@@ -59,8 +63,9 @@ export function PriceInput({
     });
   };
 
-  // value prop을 항상 포맷해 표시 (외부 자동계산 반영 포함)
-  const displayValue = value > 0 ? value.toLocaleString("ko-KR") : "";
+  // manwon=true이면 원→만원으로 변환해 표시
+  const displayNum = manwon ? Math.round(value / 10_000) : value;
+  const displayValue = displayNum > 0 ? displayNum.toLocaleString("ko-KR") : "";
 
   return (
     <input

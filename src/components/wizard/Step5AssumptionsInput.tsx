@@ -85,10 +85,11 @@ function KrwInput({
       <PriceInput
         value={value ?? 0}
         onChange={onChange}
+        manwon
         className="w-28 border border-(--color-border) bg-white px-2 py-1 text-right text-sm tabular-nums focus:border-(--color-accent) focus:outline-none"
         aria-label={label}
       />
-      <span className="text-sm text-(--color-muted)">원/년</span>
+      <span className="text-sm text-(--color-muted)">만원/년</span>
     </div>
   );
 }
@@ -257,7 +258,7 @@ export function Step5AssumptionsInput({
                 onChange={(v) => setField("depositConversionRate", v)}
               />
             </FieldRow>
-            <FieldRow label="연간 CapEx" legalDefault="0원">
+            <FieldRow label="연간 CapEx" legalDefault="0만원">
               <KrwInput
                 label="연간 자본적 지출"
                 value={values.annualCapexAmount}
@@ -369,7 +370,7 @@ export function Step5AssumptionsInput({
                 onChange={(v) => setField("commercialExpenseRatio", v)}
               />
             </FieldRow>
-            <FieldRow label="임대외 타소득" legalDefault="0원">
+            <FieldRow label="임대외 타소득" legalDefault="0만원">
               <KrwInput
                 label="임대외 연간 소득"
                 value={values.otherAnnualIncome}
@@ -418,7 +419,7 @@ export function Step5AssumptionsInput({
 
               {/* 법인 연간 유지비 */}
               <div className="border-b border-(--color-border) py-3">
-                <FieldRow label="법인 연간 유지비" legalDefault="0원">
+                <FieldRow label="법인 연간 유지비" legalDefault="0만원">
                   <KrwInput
                     label="법인 연간 유지비"
                     value={values.corporateMaintCost ?? 0}
